@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BearStack AI · AI for businesses, Brisbane · IA para negocios</title>
+<meta name="description" content="BearStack AI builds AI for businesses in Brisbane, Australia: landing pages, website and WhatsApp chatbots, AI agents that book appointments, automation, dashboards and custom apps. Landing pages, chatbots y agentes de reservas con IA.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BearStack AI">
+<meta property="og:title" content="BearStack AI · AI chatbots, booking agents &amp; apps · Brisbane">
+<meta property="og:description" content="Landing pages, chatbots, booking agents and custom apps for businesses. Landing pages, chatbots, agentes que agendan citas y apps a medida.">
+<meta property="og:image" content="img/bearstack.svg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/bearstack.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/bearstack.svg">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Azeret+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dos vistas. Inicio = una sola pantalla (las apps orbitando mi foto + presentación + cinta de apps que corre sola).
+   What I Built (#built) = el detalle de cada app, filtrable, y "Sobre mí" al final. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#13202B; --muted:#5A6873; --line:#D9DFE4;
+  --sun:#C9780A; --sun-soft:#FBEBD2; --live:#1E7F55; --live-soft:#DDF1E7; --beta:#2F5FB3; --beta-soft:#E1EAF8;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E151B; --surface:#151F27; --ink:#E8EDF1; --muted:#97A5B0; --line:#26333D;
+  --sun:#F2A93B; --sun-soft:#3A2A12; --live:#5CCB97; --live-soft:#143327; --beta:#86A9EE; --beta-soft:#1B2943; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --surface:#151F27; --ink:#E8EDF1; --muted:#97A5B0; --line:#26333D;
+  --sun:#F2A93B; --sun-soft:#3A2A12; --live:#5CCB97; --live-soft:#143327; --beta:#86A9EE; --beta-soft:#1B2943; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none!important}
+
+/* top bar (shared) */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px}
+.mark{font:500 13px var(--f-mono);letter-spacing:.06em;color:var(--ink);text-decoration:none}
+.mark span{color:var(--muted);font-weight:400}
+.nav{display:flex;align-items:center;gap:8px}
+.nav a.tab{font:600 14px var(--f-body);text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.nav a.tab[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.langs button{font:500 12px var(--f-mono);border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);text-decoration:none;padding:12px 18px;border-radius:10px;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+
+/* ===== HOME: one screen ===== */
+#home{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.home-main{flex:1;min-height:0;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,5vw,64px);align-items:center;width:100%}
+.hero > *{min-width:0}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(44px,min(7.4vw,10.5vh),96px);line-height:.92;letter-spacing:-.035em;margin:14px 0 18px;text-wrap:balance}
+.lede{font-size:clamp(16px,1.8vw,20px);max-width:38ch;margin:0 0 18px;text-wrap:pretty}
+.lede b{font-weight:600}
+/* text for search engines and screen readers only: no visual change */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* la pregunta de la portada va cambiando: se escribe sola y luego aparece la respuesta.
+   Todas quedan apiladas en la misma celda, así la altura no salta (manda la más larga). */
+.lede.rot{display:grid}
+.lede.rot .it{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .45s}
+.lede.rot .it.on{visibility:visible;opacity:1}
+.lede.rot .it.out{opacity:0}
+.lede.rot .a{opacity:0;transition:opacity .6s}
+.lede.rot .it.ans .a{opacity:1}
+.lede.rot .q.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--sun);animation:caret .8s steps(1) infinite}
+/* portada: carrusel de servicios. Una tarjeta a la vez, cada una con una animación chica en loop;
+   se desliza hacia la izquierda cada 4,4 s (se puede deslizar con el dedo o con los puntos). Tocarla abre el chat en ese tema. */
+.svs{width:100%;max-width:460px;margin:0 0 18px}
+.svs-view{display:grid;overflow:hidden;border-radius:16px;touch-action:pan-y}
+.sv-s{grid-area:1/1;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:12px 14px 12px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transform:translateX(105%);visibility:hidden;transition:transform .6s cubic-bezier(.22,.7,.2,1),visibility 0s .6s}
+.sv-s.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,.7,.2,1),visibility 0s}
+.sv-s.out{transform:translateX(-105%);visibility:visible}
+.sv-s.from-l{transform:translateX(-105%)}
+.sv-s.nt{transition:none}
+.sv-s:hover{border-color:var(--sun)}
+.sv-s b{display:block;font:700 16px/1.2 var(--f-display);letter-spacing:-.01em;margin-bottom:3px}
+.sv-s small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.svs-dots{display:flex;gap:6px;margin-top:10px}
+.svs-dots button{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .3s,background-color .3s}
+.svs-dots button[aria-current="true"]{width:20px;background:var(--sun)}
+.sa{width:84px;height:64px;border-radius:12px;background:var(--sun-soft);color:var(--sun);display:grid;place-items:center;overflow:hidden}
+.sa svg{display:block;width:84px;height:64px}
+.sa svg *{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .sv-s.on .sa .pop{animation:sa-pop 4.4s both infinite}
+  .sv-s.on .sa .grow{transform-origin:bottom;animation:sa-grow 4.4s both infinite}
+  .sv-s.on .sa .draw{stroke-dasharray:var(--l,24);animation:sa-draw 4.4s both infinite}
+  .sv-s.on .sa .bob{animation:sa-bob 1.1s infinite}
+  .sv-s.on .sa .run{animation:sa-run 2.2s linear infinite}
+  .sv-s.on .sa .fill{transform-origin:left center;animation:sa-fill 4.4s both infinite}
+  .sv-s.on .sa .pulse{animation:sa-pulse 1.6s ease-in-out infinite}
+  .sv-s.on .sa .d1{animation-delay:.35s}
+  .sv-s.on .sa .d2{animation-delay:.7s}
+  .sv-s.on .sa .d3{animation-delay:1.05s}
+  .sv-s.on .sa .b2{animation-delay:.15s}
+  .sv-s.on .sa .b3{animation-delay:.3s}
+}
+@keyframes sa-pop{0%{opacity:0;transform:translateY(5px) scale(.92)}10%,86%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes sa-grow{0%{transform:scaleY(.12)}22%,86%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
+@keyframes sa-draw{0%,8%{stroke-dashoffset:var(--l,24)}26%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:var(--l,24)}}
+@keyframes sa-bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+@keyframes sa-run{0%{transform:translateX(0);opacity:0}12%,88%{opacity:1}100%{transform:translateX(56px);opacity:0}}
+@keyframes sa-fill{0%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}
+@keyframes sa-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (max-width:900px){.svs{margin-inline:auto}.svs-dots{justify-content:center}}
+@media (max-width:560px){
+  .svs{margin-bottom:14px}
+  .sv-s{grid-template-columns:72px 1fr;gap:12px;padding:10px 12px 10px 10px}
+  .sa,.sa svg{width:72px;height:55px}
+  .sv-s b{font-size:15px}
+  .sv-s small{font-size:13px}
+  .svs-dots{margin-top:8px}
+}
+@keyframes caret{50%{opacity:0}}
+.meta{display:flex;flex-direction:column;gap:2px;font:400 13px var(--f-mono);color:var(--muted);margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* stage: mi foto al centro y las apps orbitando; cada pocos segundos una se destaca y abajo dice qué hace */
+.stage-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage{position:relative;width:min(100%,56vh,470px);aspect-ratio:1;container-type:inline-size}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring.r1{inset:9cqw;border:1.5px dashed var(--line)}
+.ring.r2{inset:22cqw;background:radial-gradient(circle,var(--sun-soft) 0,transparent 70%)}
+.spark{position:absolute;inset:9cqw;border-radius:50%;pointer-events:none}
+.spark::before{content:"";position:absolute;left:50%;top:0;width:2.2cqw;height:2.2cqw;margin:-1.1cqw;border-radius:50%;background:var(--sun);box-shadow:0 0 0 1.4cqw var(--sun-soft)}
+.stage .me{display:block;background:var(--surface);pointer-events:none;position:absolute;left:30cqw;top:30cqw;width:40cqw;height:40cqw;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.2cqw var(--surface),0 0 0 calc(1.2cqw + 1px) var(--line),0 18px 40px -18px rgba(19,32,43,.45)}
+.orbit{position:absolute;inset:0}
+.orb{position:absolute;left:50%;top:50%;width:15cqw;height:15cqw;margin:-7.5cqw 0 0 -7.5cqw;transform:rotate(var(--a)) translateY(-41cqw) rotate(calc(-1 * var(--a)))}
+.orb > span{display:block;width:100%;height:100%}
+.orb img{display:block;width:100%;height:100%;border-radius:24%;background:var(--surface);box-shadow:0 6px 18px -8px rgba(19,32,43,.5);transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s}
+.orb img.bare{border-radius:50%}
+.orb.on img{transform:scale(1.32);box-shadow:0 0 0 .9cqw var(--surface),0 0 0 1.6cqw var(--sun),0 10px 26px -8px rgba(19,32,43,.55)}
+.orb:focus-visible{outline:none}
+.orb:focus-visible img{outline:2px solid var(--sun);outline-offset:3px}
+.spot{margin:0;min-height:1.5em;font-size:15px;text-align:center;color:var(--muted);max-width:40ch}
+.spot b{font:700 16px var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.spot .in{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .orbit{animation:spin 80s linear infinite}
+  .orb > span{animation:spin 80s linear infinite reverse}
+  .spark{animation:spin 9s linear infinite}
+  .stage:hover .orbit,.stage:hover .orb > span,.stage:focus-within .orbit,.stage:focus-within .orb > span{animation-play-state:paused}
+  .orb img{animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}
+  .orb.on img{animation:none}
+  .spot .in{animation:rise .5s ease-out}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bob{50%{transform:translateY(-1.6cqw)}}
+  @keyframes rise{from{opacity:.35;transform:translateY(6px)}}
+}
+
+/* marquee */
+.belt{border-top:1px solid var(--line);padding-block:14px 18px}
+.belt-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.belt-head a{font:600 14px var(--f-body);text-decoration:none}
+.belt-head a:hover{color:var(--sun)}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:belt 48s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(calc(-50% - 6px))}}
+.chip{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px 10px 10px;text-decoration:none;width:260px;flex:none}
+.chip:hover{border-color:var(--ink)}
+.chip img{width:44px;height:44px;border-radius:11px;flex:none}
+.chip img.bare{border-radius:50%}
+.chip b{display:block;font:700 16px var(--f-display);letter-spacing:-.01em;line-height:1.15}
+.chip small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip > span{min-width:0}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .track .dup{display:none}
+}
+
+/* ===== WHAT I BUILT ===== */
+#built .page-head{padding-block:24px 8px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h2{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,6vw,68px);letter-spacing:-.03em;line-height:.95;margin:8px 0 10px}
+.sub{color:var(--muted);max-width:52ch;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.filters .n{font-family:var(--f-mono);font-size:11px;opacity:.65;margin-left:4px}
+
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-block:24px 48px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:16px}
+.app:target{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun-soft)}
+.app-head{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.app-head img{width:56px;height:56px;border-radius:14px;display:block}
+.app-head img.bare{border-radius:50%}
+.app h3{font-family:var(--f-display);font-weight:700;font-size:25px;letter-spacing:-.015em;margin:0;line-height:1.1}
+.app .tag{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.pill{font:500 11px var(--f-mono);letter-spacing:.04em;padding:4px 9px;border-radius:999px;white-space:nowrap;align-self:start}
+/* narrow phones: a long app name plus the status pill overflowed (ManifestLifeAI + En producción), so the pill drops under the name */
+@media (max-width:420px){.app-head{grid-template-columns:56px minmax(0,1fr)}.app-head .pill{grid-column:2;justify-self:start;margin-top:-6px}}
+.pill.live{background:var(--live-soft);color:var(--live)}
+.pill.beta{background:var(--beta-soft);color:var(--beta)}
+.pill.dev{background:var(--sun-soft);color:var(--sun)}
+.app p.desc{margin:0;text-wrap:pretty}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feats li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.45}
+.feats li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sun);margin-top:7px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:400 11.5px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.link{font:600 14px var(--f-body);text-decoration:none;color:var(--ink)}
+.link:hover{color:var(--sun)}
+.link.none{color:var(--muted);font-weight:500}
+
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;border-top:1px solid var(--line);padding-block:40px 32px}
+.about > *{min-width:0}
+.about h2{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.55;margin:6px 0 18px}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:400 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.facts dd{margin:0;font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:24px 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 13px var(--f-mono);color:var(--muted)}
+
+/* video de presentación (hecho con Google Flow) en una ventana encima de la página */
+.btn.play{background:none;color:var(--ink);cursor:pointer}
+.vmodal{position:fixed;inset:0;z-index:50;background:rgba(6,10,14,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.vbox{position:relative;width:min(100%,1100px,calc((100vh - 96px) * 16 / 9))}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
+.vclose{position:absolute;top:-44px;right:0;font:600 14px var(--f-body);color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.vclose:hover{background:rgba(255,255,255,.22)}
+.vunmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;font:600 16px var(--f-body);color:#1B1206;background:#F2A93B;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+/* Let's talk: ahora es una conversación dentro del chat; la envía Web3Forms a mi correo */
+.btn.talk{background:var(--sun);border-color:var(--sun);color:#1B1206;cursor:pointer}
+button.btn{cursor:pointer}
+/* LinkedIn: botón con el logo y el azul oficial (#0A66C2) */
+.btn.li{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.btn.li:hover{background:#004182;border-color:#004182}
+.li-ic{width:18px;height:18px;fill:currentColor;flex:none}
+.fli{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
+.fli:hover{color:#0A66C2}
+.fli .li-ic{width:14px;height:14px;color:#0A66C2}
+.cb-m.card{display:grid;gap:3px;font-size:14px}
+.cb-m.card b{font-weight:700}
+.cb-m.card span.k{color:var(--muted);font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.cb-m.card span.k:first-child{margin-top:0}
+.cb-m.card p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cb-m a{color:inherit;font-weight:600}
+.cb-q button.li{background:#0A66C2;border-color:#0A66C2;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.cb-q button.li .li-ic{width:14px;height:14px}
+.cb-q button.ghost{border-color:var(--line);color:var(--muted)}
+.cb-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Servicios + chat animado. El chat es una demo con respuestas escritas de antemano (sin IA ni costo por uso):
+   muestra cómo se ve un chatbot web y cuenta los servicios. */
+.svc{border-top:1px solid var(--line);padding-block:36px 40px}
+.svc h2{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.55;margin:6px 0 8px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.svc-jump{margin:10px 0 0;font-size:14px}
+.svc-jump a{color:var(--sun);font-weight:600;text-decoration:none}
+.svc-jump a:hover{text-decoration:underline}
+.svc-card{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer}
+.svc-card:hover{border-color:var(--sun)}
+.svc-card .ic{width:40px;height:40px;border-radius:11px;background:var(--sun-soft);color:var(--sun);display:grid;place-items:center}
+.svc-card b{display:block;font:700 16px/1.2 var(--f-display);letter-spacing:-.01em;margin-bottom:3px}
+.svc-card small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.cb-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--fab-up,0px));z-index:40;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px -10px rgba(19,32,43,.6)}
+.cb-fab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cb-fab::after{content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--bg)}
+.cb-fab[aria-expanded="true"]::after{display:none}
+.cb-tease{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px + var(--fab-up,0px));z-index:40;display:flex;align-items:center;gap:6px;max-width:min(300px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 8px 10px 14px;box-shadow:0 14px 34px -14px rgba(19,32,43,.5);font:500 14.5px/1.35 var(--f-body)}
+.cb-tease button.go{all:unset;cursor:pointer;flex:1}
+.cb-tease button.x{border:0;background:none;color:var(--muted);font-size:14px;width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none}
+.cb{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 72px + var(--fab-up,0px));z-index:45;width:min(380px,calc(100vw - 32px));height:min(580px,calc(100dvh - 110px - var(--fab-up,0px)));display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(6,10,14,.55);transform-origin:bottom right}
+.cb-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:var(--ink);color:var(--bg)}
+.cb-h img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.cb-h b{display:block;font:700 15px/1.2 var(--f-display)}
+.cb-h small{display:flex;align-items:center;gap:6px;font:400 11.5px var(--f-mono);opacity:.8}
+.cb-h small::before{content:"";width:7px;height:7px;border-radius:50%;background:#5CCB97}
+.cb-h .x{margin-left:auto;border:0;background:rgba(127,127,127,.25);color:inherit;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;flex:none}
+.cb-b{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);overscroll-behavior:contain}
+.cb-m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;text-wrap:pretty}
+.cb-m.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.cb-m.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:5px}
+.cb-dots{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px}
+.cb-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+.cb-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.cb-q button{font:600 13px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--sun);border-radius:999px;padding:7px 12px;cursor:pointer}
+.cb-q button:hover{background:var(--sun-soft)}
+.cb-q button.go{background:var(--sun);border-color:var(--sun);color:#1B1206}
+.cb-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+.cb-f input{flex:1;min-width:0;font:400 16px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.cb-f input:focus{outline:2px solid var(--sun);outline-offset:1px;border-color:transparent}
+.cb-f button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--sun);color:#1B1206;cursor:pointer;display:grid;place-items:center}
+.cb-f button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .cb-fab::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 var(--sun);animation:cbping 2.6s ease-out infinite}
+  .cb-fab[aria-expanded="true"]::before{animation:none}
+  .cb:not([hidden]){animation:cbin .22s ease-out}
+  .cb-tease:not([hidden]){animation:cbup .35s cubic-bezier(.3,1.4,.5,1)}
+  .cb-m,.cb-q{animation:cbup .28s ease-out}
+  .cb-dots i{animation:cbdot 1s infinite}
+  .cb-dots i:nth-child(2){animation-delay:.15s}
+  .cb-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes cbping{0%{box-shadow:0 0 0 0 rgba(242,169,59,.55)}80%,100%{box-shadow:0 0 0 14px rgba(242,169,59,0)}}
+  @keyframes cbin{from{opacity:0;transform:translateY(10px) scale(.97)}}
+  @keyframes cbup{from{opacity:0;transform:translateY(8px)}}
+  @keyframes cbdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+}
+@media (max-width:1000px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .svc-grid{grid-template-columns:1fr}
+  .svc h2{font-size:25px}
+  .cb{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom,0px));width:auto;height:min(620px,calc(100dvh - 16px))}
+  .cb-fab{width:54px;height:54px}
+  .cb-fab.open{display:none}
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:10px}
+  .stage{width:min(64vw,31vh,300px)}
+  .spot{font-size:13.5px}
+  .spot b{font-size:14.5px}
+  .list{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:560px){
+  .nav{gap:2px}
+  .nav a.tab{padding:8px 7px;font-size:13.5px}
+  .langs{margin-left:4px}
+  /* en el teléfono la formación va en una línea compacta (sin Brisbane, que ya está arriba en escritorio) */
+  .meta{font-size:11px;gap:0;margin:-4px 0 10px;line-height:1.35}
+  #home .eyebrow{font-size:10.5px;letter-spacing:.05em;white-space:nowrap}
+  .stage{width:min(58vw,25.5vh,300px)}
+  .chip{width:220px}
+  h1{font-size:clamp(34px,10.4vw,44px);margin:8px 0 10px}
+  h1 br{display:none}
+  .lede{font-size:15px;line-height:1.5;margin-bottom:14px}
+  .btn{padding:10px 16px}
+}
+/* teléfonos bajos (p. ej. iPhone SE): sin la línea de formación para que la portada quepa */
+@media (max-width:560px) and (max-height:740px){.meta{display:none}.spot{display:none}.stage{width:min(58vw,20.5vh,300px)}}
+@media (max-height:640px){
+  .meta{display:none}
+  .spot{display:none}
+  h1{margin:8px 0 12px}
+}
+/* portada minimalista: íconos planos sin sombra ni rebote, una sola franja de apps (la rueda),
+   y solo dos botones con relleno; presentación y LinkedIn quedan como links */
+.orb img{box-shadow:none;border:1px solid var(--line)}
+.orb.on img{box-shadow:0 0 0 1.4cqw var(--bg),0 0 0 1.8cqw var(--ink)}
+@media (prefers-reduced-motion:no-preference){.orb img{animation:none}}
+.stage .me{box-shadow:none}
+.spot a{color:inherit;text-decoration:none}
+.spot a:hover b{text-decoration:underline}
+.spot-all{font:600 13px var(--f-body);color:var(--muted);text-decoration:none;margin-top:-4px}
+.spot-all:hover{color:var(--ink)}
+.hero .cta .btn.play,.hero .cta .btn.li{background:none;border-color:transparent;color:var(--ink);padding-inline:8px}
+.hero .cta .btn.play:hover,.hero .cta .btn.li:hover{background:none;text-decoration:underline}
+.hero .cta .btn.li .li-ic{fill:#0A66C2}
+@media (max-width:900px){.stage-col{gap:6px}}
+@media (max-width:560px){.stage{width:min(62vw,30vh,300px)}.spot-all{font-size:12.5px}}
+@media (max-width:560px) and (max-height:740px){.spot{display:block}.stage{width:min(56vw,25vh,300px)}}
+@media (max-height:640px){.spot{display:block}}
+/* portada: "Presentación" sobre el nombre como link chico, LinkedIn en el pie */
+.hero .btn.play.top{background:none;border-color:transparent;color:var(--muted);padding:4px 0;font-size:13.5px;gap:6px}
+.hero .btn.play.top:hover{color:var(--ink);background:none}
+.hero .btn.play.top + h1{margin-top:4px}
+.home-foot{padding-block:10px 14px}
+/* teléfono: texto centrado y los dos botones en una sola línea */
+@media (max-width:900px){
+  .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .hero .intro .lede{margin-inline:auto}
+  .hero .intro .cta{justify-content:center;flex-wrap:nowrap}
+  .home-foot{justify-content:center;padding-block:8px 12px}
+  .home-foot > span{display:none}
+  /* el botón del chat ocupa el espacio de abajo: el contenido sube para que se vea centrado */
+  .home-main{padding-bottom:clamp(0px,calc(100dvh - 680px),110px)}
+}
+/* teléfono, portada: la burbuja va justo encima del botón del chat, en una sola línea baja para que no tape los botones */
+@media (max-width:900px){
+  html[data-home="1"] .cb-tease{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px + var(--fab-up,0px));padding:5px 6px 5px 14px;font-size:13.5px;white-space:nowrap;max-width:calc(100vw - 32px)}
+  html[data-home="1"] .cb-tease button.x{width:24px;height:24px}
+}
+/* ===== Estilo Photon (photon.codes): negro puro, letra liviana, botones píldora con brillo interior,
+   acento celeste y el degradé "espectro" como detalle visual. Va al final para pisar lo anterior. ===== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#000; --surface:#101010; --ink:#fff; --muted:rgba(255,255,255,.58); --line:#1e1e1e;
+  --sun:#2998D9; --sun-soft:rgba(41,152,217,.14);
+  --live:#86E3AE; --live-soft:rgba(134,227,174,.12); --beta:#A7CBFF; --beta-soft:rgba(167,203,255,.12);
+  --spec:linear-gradient(90deg,#4FA3C9,#BFE3F2,#F4FBF6,#CFF5C0,#EFE79A,#F7A06E,#E8584F);
+  --glow:inset 0 0 5px 2px rgba(255,255,255,.5);
+  --f-display:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Azeret Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark}
+html,body{background:#000}
+::selection{background:#2998D9;color:#000}
+/* tipografía: títulos livianos (300) y apretados, como Photon */
+h1{font-weight:300;letter-spacing:-.045em}
+.svc h2,.page-head h2,.about h2,h2{font-weight:300;letter-spacing:-.03em}
+.app h3,.svc-card b,.sv-s b{font-weight:500;letter-spacing:-.015em}
+.eyebrow{color:rgba(255,255,255,.42);letter-spacing:.04em;text-transform:none;font-weight:400}
+.eyebrow::before{content:"// "}
+/* menú */
+.nav a.tab{font-weight:400;color:rgba(255,255,255,.55);border-radius:40px}
+.nav a.tab:hover{color:#fff}
+.nav a.tab[aria-current="page"]{color:#fff;background:#000;box-shadow:inset 0 0 4px 1px rgba(255,255,255,.4)}
+.langs{background:#000;border-color:#262626}
+.langs button[aria-pressed="true"]{background:#fff;color:#000}
+/* botones píldora con brillo interior */
+.btn{border-radius:40px;border:0;font-weight:500;font-size:14.5px;padding:11px 20px;background:#000;color:#fff;box-shadow:var(--glow)}
+.btn.primary{background:#fff;color:#000}
+.btn.talk{background:#2998D9;color:#000}
+.btn.li{background:#0A66C2;color:#fff}
+.btn.li:hover{background:#004182}
+.hero .btn.play.top{box-shadow:none;background:none}
+.filters button{border-radius:40px}
+/* tarjetas oscuras de 20px, sin borde marcado */
+.app,.svc-card,.sv-s,.chip{background:#101010;border-color:#181818;border-radius:20px}
+.svs-view{border-radius:20px}
+.app:hover,.svc-card:hover,.sv-s:hover{border-color:#333}
+.stack span{border-radius:40px;border-color:#262626}
+/* íconos y animaciones de servicios: vidrio con el degradé espectro */
+.svc-card .ic,.sa{color:#fff;background:linear-gradient(135deg,rgba(79,163,201,.34),rgba(207,245,192,.14) 50%,rgba(232,88,79,.32));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.svs-dots button{background:#2a2a2a}
+.svs-dots button[aria-current="true"]{background:var(--spec)}
+/* portada: halo espectro detrás de la rueda de apps, foto con anillo negro y brillo celeste */
+.stage-col{position:relative;isolation:isolate}
+.stage-col::before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:24%;background:var(--spec);filter:blur(80px);opacity:.16;border-radius:50%;z-index:-1;pointer-events:none}
+.stage .me{background:#101010;box-shadow:0 0 0 1.2cqw #000,0 0 0 calc(1.2cqw + 1px) #2a2a2a,0 0 70px -12px rgba(41,152,217,.55)}
+.orb img{background:#101010;box-shadow:0 0 0 1px #1e1e1e,0 8px 22px -10px rgba(0,0,0,.9)}
+.orb.on img{box-shadow:0 0 0 .9cqw #000,0 0 0 1.4cqw #fff,0 10px 30px -8px rgba(41,152,217,.6)}
+.orb:focus-visible img{outline-color:#fff}
+/* chat */
+.cb-fab{box-shadow:var(--glow),0 10px 30px -10px rgba(41,152,217,.6)}
+.home-foot{padding-inline:max(24px,env(safe-area-inset-left,0px))}
+/* portada sin el nombre a la vista (sigue en el h1 oculto, para Google y lectores de pantalla):
+   las tarjetas de servicios crecen, con la animación grande arriba y el texto abajo */
+.hero .btn.play.top{margin-bottom:14px}
+.svs{max-width:520px}
+.sv-s{grid-template-columns:1fr;gap:12px;padding:12px}
+.sa{width:100%;height:clamp(120px,24vh,210px);border-radius:14px}
+.sa svg{width:auto;height:100%;stroke-width:1.5}
+.sv-s b{font-size:20px;margin-bottom:4px}
+.sv-s small{font-size:15px}
+.sv-s > span:last-child{padding:0 6px 4px}
+@media (max-width:900px){.sv-s{text-align:center}}
+@media (max-width:560px){.sv-s{padding:10px;gap:10px}.sa{width:100%;height:clamp(96px,17vh,150px)}.sa svg{width:auto;height:100%}.sv-s b{font-size:17px}.sv-s small{font-size:14px}}
+@media (max-width:560px) and (max-height:740px){.sa{height:84px}.sv-s b{font-size:16px}}
+/* ===== Maquetas tipo app (SVG 320x180) y página de Servicios ===== */
+.sa svg{width:auto;height:100%;max-width:100%}
+.blip,.cur{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .sv-s.on .sa .pop,.sp-mk .pop{animation:sa-pop 4.4s both infinite}
+  .sv-s.on .sa .grow,.sp-mk .grow{transform-origin:bottom;animation:sa-grow 4.4s both infinite}
+  .sv-s.on .sa .draw,.sp-mk .draw{stroke-dasharray:var(--l,24);animation:sa-draw 4.4s both infinite}
+  .sv-s.on .sa .bob,.sp-mk .bob{animation:sa-bob 1.1s infinite}
+  .sv-s.on .sa .run,.sp-mk .run{animation:sa-run 2.2s linear infinite}
+  .sv-s.on .sa .fill,.sp-mk .fill{transform-origin:left center;animation:sa-fill 4.4s both infinite}
+  .sv-s.on .sa .pulse,.sp-mk .pulse{animation:sa-pulse 1.6s ease-in-out infinite}
+  .sv-s.on .sa .blip,.sp-mk .blip{animation:sa-blip 4.4s both infinite}
+  .sv-s.on .sa .cur,.sp-mk .cur{animation:sa-cur 4.4s both infinite}
+  .sv-s.on .sa .talk,.sp-mk .talk{animation:sa-talk .45s ease-in-out infinite}
+  .sv-s.on .sa .d1,.sp-mk .d1{animation-delay:.35s}
+  .sv-s.on .sa .d2,.sp-mk .d2{animation-delay:.7s}
+  .sv-s.on .sa .d3,.sp-mk .d3{animation-delay:1.05s}
+  .sv-s.on .sa .d4,.sp-mk .d4{animation-delay:1.4s}
+  .sv-s.on .sa .d5,.sp-mk .d5{animation-delay:1.75s}
+  .sv-s.on .sa .b2,.sp-mk .b2{animation-delay:.15s}
+  .sv-s.on .sa .b3,.sp-mk .b3{animation-delay:.3s}
+}
+@keyframes sa-run{0%{transform:translateX(0);opacity:0}12%,88%{opacity:1}100%{transform:translateX(var(--dx,56px));opacity:0}}
+@keyframes sa-blip{0%{opacity:0}8%,26%{opacity:1}32%,100%{opacity:0}}
+@keyframes sa-cur{0%,30%{opacity:0;transform:translate(0,0)}40%{opacity:1;transform:translate(0,0)}62%{transform:translate(var(--cx),var(--cy))}67%{transform:translate(var(--cx),var(--cy)) scale(.8)}72%,88%{opacity:1;transform:translate(var(--cx),var(--cy))}96%,100%{opacity:0;transform:translate(var(--cx),var(--cy))}}
+@keyframes sa-talk{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.3)}}
+/* Servicios: botón extra en la portada y pestaña solo en escritorio */
+@media (max-width:560px){.tab-svc{display:none}.hero .cta{gap:8px}.hero .cta .btn{padding:10px 14px;font-size:14px}}
+#svcs .sp-head{padding-block:24px 8px}
+.sp-index{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sp-index a{font-size:13px;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:40px;box-shadow:inset 0 0 0 1px #262626}
+.sp-index a:hover{color:#fff;box-shadow:inset 0 0 4px 1px rgba(255,255,255,.4)}
+.sp-list{display:flex;flex-direction:column;gap:20px;padding-block:28px 24px}
+.sp-row{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:#0b0b0b;border:1px solid #181818;border-radius:24px;padding:22px;scroll-margin-top:16px}
+.sp-row:nth-child(even) .sp-mk{order:2}
+.sp-row > *{min-width:0}
+.sp-mk{border-radius:16px;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(79,163,201,.34),rgba(207,245,192,.14) 50%,rgba(232,88,79,.32));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.sp-mk svg{display:block;width:100%;height:100%}
+.sp-mk svg *{transform-box:fill-box;transform-origin:center}
+.sp-n{font:400 12px var(--f-mono);color:rgba(255,255,255,.42)}
+.sp-n::before{content:"// "}
+.sp-row h3{font:300 clamp(26px,3vw,36px)/1.1 var(--f-display);letter-spacing:-.03em;margin:6px 0 12px}
+.sp-lead{color:var(--muted);margin:0 0 16px;max-width:56ch}
+.sp-sub{font:400 12px var(--f-mono);color:rgba(255,255,255,.42);margin-bottom:8px}
+.sp-sub::before{content:"// "}
+.sp-row ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:7px}
+.sp-row li{position:relative;padding-left:20px}
+.sp-row li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--spec)}
+.sp-fit{margin:0 0 18px;color:var(--muted)}
+.sp-fit b{color:#fff;font-weight:500}
+.sp-steps{border-top:1px solid var(--line);padding-block:40px 32px}
+.sp-steps h3,.sp-end h3{font:300 clamp(28px,4vw,44px)/1.1 var(--f-display);letter-spacing:-.03em;margin:6px 0 0}
+.sp-steps ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sp-steps li{background:#101010;border-radius:20px;padding:18px}
+.sp-steps .num{font:400 12px var(--f-mono);color:#2998D9}
+.sp-steps li b{display:block;font:500 17px var(--f-display);margin:8px 0 4px}
+.sp-steps li p{margin:0;color:var(--muted);font-size:14.5px}
+.sp-end{text-align:center;padding-block:16px 48px}
+.sp-end p{color:var(--muted);margin:10px auto 0;max-width:46ch}
+.sp-end .cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:900px){.sp-row{grid-template-columns:1fr;gap:18px;padding:14px}.sp-row:nth-child(even) .sp-mk{order:0}.sp-steps ol{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sp-steps ol{grid-template-columns:1fr}.sp-row h3{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.blip,.cur{display:none}}
+html.fab-tuck .cb-fab,html.fab-tuck .cb-tease{visibility:hidden;pointer-events:none}
+/* video real en la tarjeta de Videos con IA: llena el recuadro */
+.sa .mkv,.sp-mk .mkv{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#000}
+/* carrusel más alto (medido para que la portada siga en una pantalla): en el teléfono la rueda de apps se achica un poco
+   y el espacio que se guardaba abajo para el botón del chat baja de 110 a 70 px */
+.sa{height:clamp(150px,32.5vh,300px)}
+@media (max-width:900px){.home-main{padding-bottom:clamp(0px,calc(100dvh - 700px),70px)}}
+@media (max-width:560px){.stage{width:min(58vw,22vh,300px)}.sa{height:clamp(110px,23.5vh,230px)}}
+@media (max-width:560px) and (max-height:740px){.stage{width:min(58vw,19vh,300px)}.sa{height:110px}}
+/* mejoras del análisis de la portada (27-11-2026) */
+/* 2: quién y dónde, en una línea chica sobre el carrusel */
+.who{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.who b{color:#fff;font-weight:500}
+@media (max-width:560px){.who{font-size:14px;margin-bottom:10px}}
+/* 3: la rueda de apps queda quieta; el carrusel es lo único que se mueve */
+.orbit,.orb > span,.orb img{animation:none!important}
+/* 5: etiquetas grises más claras (contraste 3,9:1 -> 6,4:1) y puntos del carrusel con más área de toque */
+.eyebrow,.sp-n,.sp-sub{color:rgba(255,255,255,.62)}
+.svs-dots button{position:relative}
+.svs-dots button::before{content:"";position:absolute;inset:-12px -3px}
+/* teléfono: sin el nombre de la app bajo la rueda (deja espacio a la línea de quién eres y es una cosa menos moviéndose) */
+@media (max-width:560px){.spot{display:none!important}}
+/* ===== Estilo "Gradiente neutro" (28-11-2026): fondo blanco con manchas grises suaves detrás,
+   tarjetas de vidrio blanco y acentos en negro. Va al final para pisar la capa Photon (oscura). ===== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#FFFFFF; --surface:rgba(255,255,255,.72); --ink:#0B0B0C; --muted:#55575C; --line:rgba(11,11,12,.10);
+  --sun:#0B0B0C; --sun-soft:rgba(11,11,12,.06);
+  --live:#1E7F55; --live-soft:#E2F3EA; --beta:#3A3D44; --beta-soft:#ECEDEF;
+  --spec:linear-gradient(90deg,#0B0B0C,#6B6E75);
+  --glass:rgba(255,255,255,.66); --glass-b:rgba(255,255,255,.95);
+  --shadow:0 12px 34px -16px rgba(11,11,12,.28);
+  color-scheme:light}
+html{background:var(--bg)}
+body{color:var(--ink);background:transparent}
+/* manchas de fondo: grises suaves, fijas, para dar profundidad sin color */
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(30px);background:
+  radial-gradient(42% 30% at 92% 6%,rgba(11,11,12,.26),transparent 70%),
+  radial-gradient(46% 34% at 0% 40%,rgba(11,11,12,.18),transparent 70%),
+  radial-gradient(44% 30% at 90% 80%,rgba(11,11,12,.20),transparent 70%),
+  radial-gradient(36% 26% at 24% 104%,rgba(11,11,12,.12),transparent 70%)}
+@media (prefers-reduced-motion:no-preference){body::before{animation:blobs 18s ease-in-out infinite alternate}}
+@keyframes blobs{to{transform:translate3d(-3%,2%,0) scale(1.05)}}
+::selection{background:#0B0B0C;color:#fff}
+h1{font-weight:600;letter-spacing:-.04em}
+.svc h2,.page-head h2,.about h2,h2{font-weight:600;letter-spacing:-.035em}
+.sp-row h3,.sp-steps h3,.sp-end h3{font-weight:600;letter-spacing:-.035em}
+.eyebrow,.sp-n,.sp-sub{color:var(--muted)}
+/* menú */
+.nav a.tab{color:var(--muted)}
+.nav a.tab:hover{color:var(--ink)}
+.nav a.tab[aria-current="page"]{color:var(--ink);background:#fff;box-shadow:0 2px 12px -4px rgba(11,11,12,.22)}
+.langs{background:var(--glass);border-color:var(--line);backdrop-filter:blur(10px)}
+.langs button{color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* botones: negro sólido el principal, vidrio blanco los demás */
+.btn{background:var(--glass-b);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 4px 14px -8px rgba(11,11,12,.3)}
+.btn.primary,.btn.talk{background:var(--ink);color:#fff;box-shadow:0 8px 22px -10px rgba(11,11,12,.6)}
+.btn.li{background:#0A66C2;color:#fff}
+.hero .btn.play.top{background:none;box-shadow:none;color:var(--ink)}
+.filters button{background:var(--glass);color:var(--ink);border-color:var(--line)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* tarjetas de vidrio blanco */
+.app,.svc-card,.sv-s,.chip,.sp-row,.sp-steps li{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);color:var(--ink)}
+.app:hover,.svc-card:hover,.sv-s:hover{border-color:rgba(11,11,12,.25)}
+.svs-view{overflow:hidden;border-radius:20px}
+.stack span{border-color:var(--line);color:var(--muted)}
+/* pantallitas animadas: negras, como un teléfono, con los dibujos en blanco */
+.svc-card .ic,.sa,.sp-mk{background:radial-gradient(120% 90% at 20% 0%,#2A2B2F,#0B0B0C 70%);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.svc-card .ic{background:var(--ink)}
+.svs-dots button{background:rgba(11,11,12,.16)}
+.svs-dots button[aria-current="true"]{background:var(--ink)}
+.sp-row li::before{background:var(--ink)}
+.sp-index a{color:var(--muted);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.sp-index a:hover{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(11,11,12,.35)}
+.sp-steps .num{color:var(--muted)}
+.sp-fit b,.who b{color:var(--ink);font-weight:600}
+/* portada: rueda de apps sobre blanco, foto con anillo blanco */
+.stage-col::before{background:radial-gradient(circle,rgba(11,11,12,.16),transparent 70%);opacity:.9}
+.stage .me{background:#fff;box-shadow:0 0 0 1.2cqw #fff,0 0 0 calc(1.2cqw + 1px) rgba(11,11,12,.12),0 18px 50px -14px rgba(11,11,12,.45)}
+.orb img{background:#fff;box-shadow:0 0 0 1px rgba(11,11,12,.08),0 8px 20px -10px rgba(11,11,12,.45)}
+.orb.on img{box-shadow:0 0 0 .9cqw #fff,0 0 0 1.4cqw var(--ink),0 10px 30px -8px rgba(11,11,12,.45)}
+.ring{border-color:rgba(11,11,12,.08)}
+.spark::before{background:var(--ink);box-shadow:0 0 0 1.4cqw rgba(11,11,12,.08)}
+/* chat */
+.cb-fab{background:var(--ink);color:#fff;box-shadow:0 10px 30px -10px rgba(11,11,12,.6)}
+.cb-fab::after{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.cb-q button.go,.cb-f button{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cb-q button{border-color:rgba(11,11,12,.25)}
+.home-foot,.home-foot a{color:var(--muted)}
+/* BearStack AI: logo + nombre en la barra */
+.bs-mark{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);letter-spacing:-.01em}
+.bs-mark img{border-radius:50%;box-shadow:0 0 0 1px rgba(11,11,12,.1)}
+.bs-mark b{font-weight:600;color:var(--muted)}
+@media (max-width:560px){.bs-mark span{display:none}}
+.stage .me{object-fit:contain;padding:0}
+</style>
+
+</head>
+<body>
+<!-- ============ INICIO ============ -->
+<div id="home">
+  <div class="wrap">
+    <header class="top">
+      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <div class="nav">
+        <a class="tab" href="#" data-v="home" aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
+        <a class="tab" href="#built" data-v="built"><span lang="es">Productos</span><span lang="en">Products</span></a>
+        <a class="tab tab-svc" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <div class="langs" role="group" aria-label="Idioma / Language">
+          <button id="lang-es-1" type="button" data-set="es">ES</button>
+          <button id="lang-en-1" type="button" data-set="en">EN</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="home-main">
+    <div class="wrap">
+      <div class="hero">
+        <div class="stage-col">
+          <div class="stage" id="stage">
+            <img class="me" src="img/bearstack.svg" alt="BearStack AI" width="188" height="188">
+            <div class="orbit" id="orbit"></div>
+          </div>
+          <p class="spot" id="spot" aria-live="polite"></p>
+        </div>
+        <div class="intro">
+          <button class="btn play top" type="button" id="play" hidden><span aria-hidden="true">▶</span> <span lang="es">Presentación</span><span lang="en">Watch intro</span></button>
+          <h1 class="vh">BearStack AI<span class="vh"><span lang="es"> · automatización con IA, chatbots y apps en Brisbane, Australia</span><span lang="en"> · AI automation, chatbots and apps in Brisbane, Australia</span></span></h1>
+          <p class="who"><b>BearStack AI</b> · <span lang="es">IA para negocios en Brisbane</span><span lang="en">AI for businesses in Brisbane</span></p>
+          <div class="svs" id="svs" role="region" aria-roledescription="carousel" aria-label="Servicios / Services">
+            <div class="svs-view" id="svsview"></div>
+            <div class="svs-dots" id="svsdots"></div>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#services"><span lang="es">Servicios</span><span lang="en">Services</span> →</a>
+            <a class="btn" href="#built"><span lang="es">Productos</span><span lang="en">Products</span></a>
+            <button class="btn talk" type="button" data-talk>Let’s talk</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="home-foot">
+    <span>© 2026 BearStack AI</span>
+  </footer>
+
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div id="svcs" hidden>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <div class="nav">
+        <a class="tab" href="#" data-v="home"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
+        <a class="tab" href="#built" data-v="built"><span lang="es">Productos</span><span lang="en">Products</span></a>
+        <a class="tab tab-svc" href="#services" data-v="services" aria-current="page"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <div class="langs" role="group" aria-label="Idioma / Language">
+          <button id="lang-es-3" type="button" data-set="es">ES</button>
+          <button id="lang-en-3" type="button" data-set="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sp-head">
+      <div class="eyebrow"><span lang="es">Servicios</span><span lang="en">Services</span></div>
+      <h2><span lang="es">Lo que puedo construir para tu negocio</span><span lang="en">What I can build for your business</span></h2>
+      <p class="sub"><span lang="es">Landing pages, chatbots, agentes de IA y apps, hechos a la medida de cómo trabaja tu negocio. Cada proyecto se cotiza según lo que necesitas.</span><span lang="en">Landing pages, chatbots, AI agents and apps, built around the way your business works. Every project is quoted to fit what you need.</span></p>
+      <nav class="sp-index" id="spindex" aria-label="Servicios / Services"></nav>
+    </div>
+
+    <div class="sp-list" id="splist"></div>
+
+    <section class="sp-steps" aria-label="Cómo trabajamos / How we work">
+      <div class="eyebrow"><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></div>
+      <h3><span lang="es">De la idea a algo que funciona</span><span lang="en">From idea to something that works</span></h3>
+      <ol><li><span class="num">01</span><b><span lang="es">Conversamos</span><span lang="en">We talk</span></b><p><span lang="es">Me cuentas qué te quita tiempo o qué quieres lograr.</span><span lang="en">You tell me what takes up your time or what you want to achieve.</span></p></li><li><span class="num">02</span><b><span lang="es">Propuesta</span><span lang="en">Proposal</span></b><p><span lang="es">Te propongo una solución, con plazo y precio.</span><span lang="en">I propose a solution, with a timeline and a price.</span></p></li><li><span class="num">03</span><b><span lang="es">Construcción</span><span lang="en">Build</span></b><p><span lang="es">La construyo y la pruebas con casos reales antes de lanzar.</span><span lang="en">I build it and you test it with real cases before launch.</span></p></li><li><span class="num">04</span><b><span lang="es">Lanzamiento</span><span lang="en">Launch</span></b><p><span lang="es">La ponemos en marcha y la ajusto según cómo se usa.</span><span lang="en">We go live and I fine-tune it based on how it is used.</span></p></li></ol>
+    </section>
+
+    <section class="sp-end">
+      <h3><span lang="es">¿Tienes un caso en mente?</span><span lang="en">Got a case in mind?</span></h3>
+      <p><span lang="es">Cuéntamelo y te digo cómo lo resolvería.</span><span lang="en">Tell me about it and I’ll tell you how I’d solve it.</span></p>
+      <div class="cta"><button class="btn talk" type="button" data-talk>Let’s talk</button><a class="btn" href="#built"><span lang="es">Productos</span><span lang="en">Products</span></a></div>
+    </section>
+
+    <footer>
+      <span>© 2026 BearStack AI</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ WHAT I BUILT ============ -->
+<div id="built" hidden>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <div class="nav">
+        <a class="tab" href="#" data-v="home"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
+        <a class="tab" href="#built" data-v="built" aria-current="page"><span lang="es">Productos</span><span lang="en">Products</span></a>
+        <a class="tab tab-svc" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <div class="langs" role="group" aria-label="Idioma / Language">
+          <button id="lang-es-2" type="button" data-set="es">ES</button>
+          <button id="lang-en-2" type="button" data-set="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div>
+        <div class="eyebrow"><span lang="es">Portafolio</span><span lang="en">Portfolio</span></div>
+        <h2><span lang="es">Productos</span><span lang="en">Products</span></h2>
+        <p class="sub"><span lang="es">Nueve productos hechos de principio a fin, del diseño al despliegue. Algunos ya tienen usuarios; otros están en camino.</span><span lang="en">Nine products built end to end, from design to deployment. Some already have users; others are on their way.</span></p>
+        <p class="svc-jump"><a href="#services"><span lang="es">Ver todos los servicios →</span><span lang="en">See all services →</span></a></p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar">
+        <button id="f-all" type="button" data-f="all" aria-pressed="true"><span lang="es">Todas</span><span lang="en">All</span><span class="n" data-count="all"></span></button>
+        <button id="f-live" type="button" data-f="live" aria-pressed="false"><span lang="es">En producción</span><span lang="en">Live</span><span class="n" data-count="live"></span></button>
+        <button id="f-beta" type="button" data-f="beta" aria-pressed="false"><span lang="es">Piloto</span><span lang="en">Pilot</span><span class="n" data-count="beta"></span></button>
+        <button id="f-dev" type="button" data-f="dev" aria-pressed="false"><span lang="es">En desarrollo</span><span lang="en">In development</span><span class="n" data-count="dev"></span></button>
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <section class="svc" id="svc-sum" aria-labelledby="svc-t">
+      <div class="eyebrow"><span lang="es">Servicios</span><span lang="en">Services</span></div>
+      <h2 id="svc-t"><span lang="es">Landing pages, chatbots y agentes de IA para tu negocio</span><span lang="en">Landing pages, chatbots and AI agents for your business</span></h2>
+      <p class="sub"><span lang="es">Lo mismo que uso en mis apps, aplicado a lo que necesitas. Toca uno y el asistente te cuenta más.</span><span lang="en">The same tools I use in my apps, applied to what you need. Tap one and the assistant tells you more.</span></p>
+      <div class="svc-grid" id="svcgrid"></div>
+    </section>
+
+    <section class="about" id="about" aria-label="Nosotros / About us">
+      <div>
+        <div class="eyebrow"><span lang="es">Nosotros</span><span lang="en">About us</span></div>
+        <h2><span lang="es">Un estudio de IA en Brisbane</span><span lang="en">An AI studio in Brisbane</span></h2>
+        <dl class="facts">
+          <div><dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd>Brisbane, Australia</dd></div>
+          <div><dt><span lang="es">Fundador</span><span lang="en">Founder</span></dt><dd><span lang="es">Patricio Abarca, ingeniero industrial · Máster en IA (La Trobe, en curso)</span><span lang="en">Patricio Abarca, industrial engineer · Master of AI (La Trobe, in progress)</span></dd></div>
+          <div><dt><span lang="es">Enfoque</span><span lang="en">Focus</span></dt><dd><span lang="es">Operación y rendimiento solar, análisis de datos, IA aplicada</span><span lang="en">Solar operations and performance, data analysis, applied AI</span></dd></div>
+          <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <p lang="es">BearStack AI construye la IA que hace que un negocio atienda, venda y se organice solo: sitios web, chatbots, agentes que agendan citas y apps a medida, en español e inglés.</p>
+        <p lang="es">Venimos de los datos y la ingeniería: analizamos plantas solares de gran escala con datos en vivo y machine learning, y hemos lanzado 9 productos propios, desde bots hasta apps en la App Store.</p>
+        <p lang="en">BearStack AI builds the AI that lets a business answer, sell and stay organised on its own: websites, chatbots, booking agents and custom apps, in English and Spanish.</p>
+        <p lang="en">We come from data and engineering: we analyse utility-scale solar plants with live data and machine learning, and we have launched 9 products of our own, from bots to App Store apps.</p>
+        <div class="cta"><button class="btn primary" type="button" data-talk>Let’s talk</button></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 BearStack AI</span>
+    </footer>
+  </div>
+</div>
+
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Presentación / Intro">
+  <div class="vbox">
+    <button class="vclose" type="button" id="vclose"><span lang="es">Cerrar ✕</span><span lang="en">Close ✕</span></button>
+    <video id="vid" controls playsinline preload="none"></video>
+    <button class="vunmute" type="button" id="vunmute" hidden><span aria-hidden="true">🔊</span> <span lang="es">Activar sonido</span><span lang="en">Tap for sound</span></button>
+  </div>
+</div>
+
+<!-- chat animado (demo): respuestas escritas de antemano sobre los servicios -->
+<div class="cb-tease" id="cbtease" hidden><button class="go" type="button" id="cbtgo"><span lang="es">¿Automatizamos algo con IA? 👋</span><span lang="en">Shall we automate something with AI? 👋</span></button><button class="x" type="button" id="cbtx" aria-label="Cerrar / Close">✕</button></div>
+<button class="cb-fab" type="button" id="cbfab" aria-controls="cb" aria-expanded="false" aria-label="Abrir chat / Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></button>
+<div class="cb" id="cb" hidden role="dialog" aria-label="Chat">
+  <div class="cb-h">
+    <img src="img/bearstack.svg" alt="" width="38" height="38" loading="lazy">
+    <div><b><span lang="es">Asistente de BearStack</span><span lang="en">BearStack assistant</span></b><small><span lang="es">En línea</span><span lang="en">Online</span></small></div>
+    <button class="x" type="button" id="cbx" aria-label="Cerrar chat / Close chat">✕</button>
+  </div>
+  <div class="cb-b" id="cbb" aria-live="polite"></div>
+  <form class="cb-f" id="cbf" autocomplete="off">
+    <input class="hp" type="checkbox" name="botcheck" id="cbhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input id="cbi" name="q" maxlength="200" data-ph-es="Escribe tu mensaje…" data-ph-en="Type a message…" placeholder="Escribe tu mensaje…" aria-label="Mensaje / Message">
+    <button type="submit" aria-label="Enviar / Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div>
+
+<script>
+(function(){
+  var ST={live:{es:'En producción',en:'Live'},beta:{es:'Piloto',en:'Pilot'},dev:{es:'En desarrollo',en:'In development'}};
+  var APPS=[
+    {id:'settlia',name:'Settlia',logo:'settlia.png',s:'live',
+     tag:{es:'Gastos compartidos',en:'Shared expenses'},
+     desc:{es:'Reparte gastos en grupo sin discutir: viajes, casa compartida o una cena. En producción en la App Store y la web, con valoración de 5★.',en:'Split group expenses without the arguments: trips, shared houses or a dinner out. Live on the App Store and the web, rated 5★.'},
+     feats:{es:['Escanea boletas con IA y reparte cada ítem','Registra gastos por voz e importa extractos bancarios','Calcula quién le debe a quién, en cualquier moneda'],en:['Scans receipts with AI and splits each item','Logs spending by voice and imports bank statements','Works out who owes whom, in any currency']},
+     stack:['React','Capacitor','Supabase','Stripe','RevenueCat'],
+     links:[['settlia.app','https://settlia.app'],['App Store','https://apps.apple.com/app/id6787267468']]},
+    {id:'heymesa',name:'HeyMesa',logo:'heymesa.svg',s:'live',
+     tag:{es:'Conserje de restaurantes con IA',en:'AI restaurant concierge'},
+     desc:{es:'Le dices ciudad, día, hora, cuántos son y qué se te antoja, y te recomienda restaurantes reales en Australia y te ayuda a reservar.',en:'Tell it the city, day, time, party size and what you feel like, and it recommends real restaurants in Australia and helps you book.'},
+     feats:{es:['Recomendaciones con datos reales de Google Places','Te guía hasta la reserva y te la recuerda','En inglés y español, instalable como app'],en:['Recommendations from live Google Places data','Guides you to the booking and reminds you','English and Spanish, installable as an app']},
+     stack:['Claude','Google Places','Supabase','PWA'],
+     links:[['heymesa.app','https://heymesa.app']]},
+    {id:'cachos',name:'Cachos',logo:'cachos.svg',s:'live',
+     tag:{es:'Juego multijugador en 3D',en:'3D multiplayer game'},
+     desc:{es:'El Cacho chileno (dudo) en el navegador, para jugar con amigos donde estén, sin instalar nada.',en:'Chile’s classic dice game, Cacho, in the browser, to play with friends wherever they are, nothing to install.'},
+     feats:{es:['Mesas privadas con link de invitación','Dados y cachos en 3D con las reglas chilenas (el paso, la siciliana)','Voz y video entre jugadores, en español e inglés'],en:['Private tables with an invite link','3D dice and cups with Chilean rules','Voice and video between players, in Spanish and English']},
+     stack:['Node.js','Three.js','WebSockets','WebRTC'],
+     links:[['cachos.app','https://cachos.app']]},
+    {id:'desliza',name:'Desliza',logo:'deslia.png',s:'live',
+     tag:{es:'La Biblia deslizando',en:'The Bible, one swipe at a time'},
+     desc:{es:'Lee la Biblia versículo a versículo como un feed, con contexto para entender cada pasaje.',en:'Read the Bible verse by verse like a feed, with context to understand each passage.'},
+     feats:{es:['Feed vertical, un versículo por pantalla','Explicaciones con IA de los 66 libros en 5 idiomas','Línea de tiempo y fichas de personajes'],en:['Vertical feed, one verse per screen','AI explanations of all 66 books in 5 languages','Timeline and character cards']},
+     stack:['PWA',{es:'IA · 5 idiomas',en:'AI · 5 languages'}],
+     links:[[{es:'Abrir Desliza',en:'Open Desliza'},'https://patricbarca.github.io/desliza/']]},
+    {id:'geospots',name:'GeoSpots',logo:'geospots.svg',s:'live',
+     tag:{es:'Planos GeoPDF con GPS',en:'GeoPDF maps with GPS'},
+     desc:{es:'Abre planos PDF georreferenciados en el teléfono y muestra dónde estás parado. Pensada para trabajo en terreno en Australia.',en:'Open georeferenced PDF maps on your phone and see exactly where you’re standing. Built for fieldwork in Australia.'},
+     feats:{es:['Lee la georreferencia del PDF y lo pone sobre el mapa','GPS en vivo con precisión y coordenadas MGA2020','Pines con notas, recorridos y exportación a KML, sin señal'],en:['Reads the PDF’s georeference and places it on the map','Live GPS with accuracy and MGA2020 coordinates','Pins with notes, tracks and KML export, offline']},
+     stack:['PWA','MapLibre','pdf.js','IndexedDB'],
+     links:[[{es:'Abrir GeoSpots',en:'Open GeoSpots'},'https://geospots.patricbarca.workers.dev/']]},
+    {id:'walls',name:'Walls',logo:'walls-muro.svg',s:'live',
+     tag:{es:'Contratos y documentos en un muro',en:'Contracts and documents on a wall'},
+     desc:{es:'Sube un contrato o documento y lo descompone en sus secciones importantes, cada una como un muro de tarjetas que te lleva al lugar exacto del texto original.',en:'Upload a contract or document and it breaks it into its key sections, each one a wall of cards that takes you to the exact spot in the original text.'},
+     feats:{es:['Mapea dónde aparece cada referencia en cada sección, y compara varios contratos lado a lado','Notas a mano con lápiz en el iPad, imágenes y flechas sobre el muro','Lo mismo en la compu, el iPad o el teléfono, con chat de IA sobre el documento'],en:['Maps where each reference appears in every section, and compares contracts side by side','Handwritten Apple Pencil notes on the iPad, plus images and arrows on the wall','Same wall on computer, iPad or phone, with an AI chat about the document']},
+     stack:['Claude','pdf.js',{es:'Lienzo infinito',en:'Infinite canvas'},{es:'Lápiz y tinta',en:'Pencil ink'}],
+     links:[],nolink:{es:'Demo a pedido',en:'Demo on request'}},
+    {id:'manifest',name:'ManifestLifeAI',logo:'manifest.png',s:'live',
+     tag:{es:'Videos de IA personalizados',en:'Personalised AI videos'},
+     desc:{es:'Subes unas selfies, escribes tus deseos y recibes un video de unos 2 minutos en el que te ves viviéndolos.',en:'Upload a few selfies, write your goals, and get a two-minute video of yourself living them.'},
+     feats:{es:['Guion, voz, respiración guiada y afirmaciones','Imágenes y animación generadas con IA','Market de plantillas para creadores'],en:['Script, voiceover, guided breathing and affirmations','AI-generated images and motion','Template marketplace for creators']},
+     stack:['Next.js','Supabase','fal','ffmpeg','Stripe'],
+     links:[['manifestlife.ai','https://manifestlife.ai']]},
+    {id:'comandia',name:'Comandia',logo:'comandia.svg',s:'beta',
+     tag:{es:'Caja, cocina e inventario',en:'Point of sale, kitchen and stock'},
+     desc:{es:'Sistema para cafés y restaurantes, en piloto con un café.',en:'A system for cafés and restaurants, piloting with a café.'},
+     feats:{es:['Mesas y pedidos desde el teléfono del garzón','Pantalla de cocina y barra, y cobro con propina','Inventario que se descuenta por receta y arma la lista de compras'],en:['Tables and orders from the waiter’s phone','Kitchen and bar screen, and checkout with tips','Recipe-based stock that builds the shopping list']},
+     stack:['Web app',{es:'Inventario por receta',en:'Recipe-based stock'}],
+     links:[]},
+    {id:'vidacta',name:'Vidacta',logo:'vidacta.svg',s:'dev',
+     tag:{es:'De video a curso interactivo',en:'From video to interactive course'},
+     desc:{es:'Pegas un link de YouTube y sale un curso interactivo en español o inglés, aunque el video esté en otro idioma.',en:'Paste a YouTube link and get an interactive course in Spanish or English, even if the video is in another language.'},
+     feats:{es:['Módulos con lo esencial y ejercicios corregidos','Tutor de IA que cita el minuto exacto del video','Certificado al terminar, con página de verificación'],en:['Modules with the essentials and graded exercises','AI tutor that cites the exact minute of the video','Certificate at the end, with a verification page']},
+     stack:['Python','Whisper','Claude'],
+     links:[]}
+  ];
+  var NOLINK={beta:{es:'En piloto con un café',en:'Piloting with a café'},dev:{es:'Próximamente',en:'Coming soon'}};
+
+  function t(v){ if(typeof v==='string') return esc(v); return '<span lang="es">'+esc(v.es)+'</span><span lang="en">'+esc(v.en)+'</span>'; }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function img(a,size){return '<img src="logos/'+a.logo+'" alt="" width="'+size+'" height="'+size+'"'+(a.bare?' class="bare"':'')+'>';}
+
+  // marquee (two copies for a seamless loop)
+  var chips=APPS.map(function(a){return '<a class="chip" href="#app-'+a.id+'">'+img(a,44)+'<span><b>'+esc(a.name)+'</b><small>'+t(a.tag)+'</small></span></a>';}).join('');
+  var dup=APPS.map(function(a){return '<a class="chip dup" href="#app-'+a.id+'" tabindex="-1" aria-hidden="true">'+img(a,44)+'<span><b>'+esc(a.name)+'</b><small>'+t(a.tag)+'</small></span></a>';}).join('');
+  var trk=document.getElementById('track'); if(trk) trk.innerHTML=chips+dup;
+
+  // orbit around the photo: one app is highlighted at a time and the caption says what it does
+  var orbit=document.getElementById('orbit'), spot=document.getElementById('spot'), stage=document.getElementById('stage');
+  orbit.innerHTML=APPS.map(function(a,i){
+    return '<a class="orb" href="#app-'+a.id+'" style="--a:'+(i*360/APPS.length)+'deg;--d:'+(-i*0.45)+'s" aria-label="'+esc(a.name)+'"><span>'+img(a,72)+'</span></a>';
+  }).join('');
+  var orbs=[].slice.call(orbit.querySelectorAll('.orb')), cur=-1, held=false;
+  function show(i){
+    if(i===cur) return; cur=i;
+    orbs.forEach(function(o,k){o.classList.toggle('on',k===i);});
+    var a=APPS[i];
+    spot.innerHTML='<a class="in" href="#app-'+a.id+'"><b>'+esc(a.name)+'</b> · '+t(a.tag)+'</a>';
+  }
+  show(0);
+  setInterval(function(){ if(!held && !document.hidden) show((cur+1)%APPS.length); },7000);
+  orbs.forEach(function(o,k){
+    o.addEventListener('mouseenter',function(){show(k);});
+    o.addEventListener('focus',function(){show(k);});
+  });
+  stage.addEventListener('mouseenter',function(){held=true;});
+  stage.addEventListener('mouseleave',function(){held=false;});
+
+  // detail list
+  document.getElementById('list').innerHTML=APPS.map(function(a){
+    var feats='<ul class="feats">'+a.feats.es.map(function(f,i){return '<li><span><span lang="es">'+esc(f)+'</span><span lang="en">'+esc(a.feats.en[i])+'</span></span></li>';}).join('')+'</ul>';
+    var stack='<div class="stack">'+a.stack.map(function(s){return '<span>'+t(s)+'</span>';}).join('')+'</div>';
+    var links=a.links.length?a.links.map(function(l){return '<a class="link" href="'+l[1]+'" target="_blank" rel="noopener">'+t(l[0])+' ↗</a>';}).join(''):'<span class="link none">'+t(a.nolink||NOLINK[a.s])+'</span>';
+    return '<article class="app" id="app-'+a.id+'" data-s="'+a.s+'">'+
+      '<div class="app-head">'+img(a,56).replace('<img','<img loading="lazy" alt="Logo '+esc(a.name)+'"').replace(' alt=""','')+'<div><h3>'+esc(a.name)+'</h3><p class="tag">'+t(a.tag)+'</p></div><span class="pill '+a.s+'">'+t(ST[a.s])+'</span></div>'+
+      '<p class="desc">'+t(a.desc)+'</p>'+feats+stack+'<div class="foot">'+links+'</div></article>';
+  }).join('');
+
+  // counts
+  var counts={all:APPS.length,live:0,beta:0,dev:0};
+  APPS.forEach(function(a){counts[a.s]++;});
+  document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=counts[el.dataset.count];});
+
+  // filters
+  var cards=[].slice.call(document.querySelectorAll('#list .app'));
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.f;
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.s===f);});
+    });
+  });
+
+  // language
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);root.lang=l;
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false');});
+    document.querySelectorAll('option[data-es]').forEach(function(o){o.textContent=o.getAttribute('data-'+l);});
+    document.querySelectorAll('[data-ph-es]').forEach(function(o){o.placeholder=o.getAttribute('data-ph-'+l);});
+    try{localStorage.setItem('pa-lang',l);}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('pa-lang');}catch(e){}
+  if(saved!=='es'&&saved!=='en'){saved=(navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en';}
+  setLang(saved);
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+
+  // intro video (English only, made with fal: HeyGen avatar, Kling, ElevenLabs, Sonilo; v4 greets with just "Hi, I'm Patricio"): opens over the page, with sound since the visitor asked for it
+  var vm=document.getElementById('vmodal'), vid=document.getElementById('vid'), playBtn=document.getElementById('play');
+  // it also opens by itself once per visit, muted (browsers block sound until the visitor taps), with a big "sound on" button
+  var unm=document.getElementById('vunmute');
+  function openVideo(e){
+    var auto=e===true;
+    var src='video/presentation-en.mp4?v=4';
+    if(vid.getAttribute('src')!==src){vid.setAttribute('src',src);}
+    vid.muted=auto; unm.hidden=!auto;
+    vm.hidden=false; document.getElementById('vclose').focus();
+    var p=vid.play(); if(p&&p.catch){p.catch(function(){});}
+  }
+  unm.addEventListener('click',function(){ vid.muted=false; unm.hidden=true; vid.currentTime=0; vid.play(); });
+  vid.addEventListener('volumechange',function(){ if(!vid.muted){unm.hidden=true;} });
+  vid.addEventListener('ended',function(){ if(!unm.hidden){closeVideo();} });
+  function closeVideo(){ vid.pause(); vm.hidden=true; playBtn.focus(); }
+  playBtn.addEventListener('click',openVideo);
+  document.getElementById('vclose').addEventListener('click',closeVideo);
+  vm.addEventListener('click',function(e){ if(e.target===vm) closeVideo(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!vm.hidden) closeVideo(); });
+
+  // Let's talk: a short conversation in the chat collects name, email, topic and message,
+  // then Web3Forms (free plan) emails it to Pat. The access key is public by design.
+  var W3F_KEY='1bce3f55-e2b2-499d-a714-9e0bb17b751d';
+  var LI_URL='https://www.linkedin.com/in/patricioabarca/', LI_SVG='<svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+  function L(es,en){return root.getAttribute('data-lang')==='en'?en:es;}
+  document.querySelectorAll('[data-talk]').forEach(function(b){b.addEventListener('click',function(){openChat('talk');});});
+
+  // Services + chat assistant. Rule-based (no LLM, no API key, no per-use cost): it explains the services,
+  // asks about the visitor's case, and sends name, email and their own words to Pat through Web3Forms.
+  var IC={
+    wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',
+    lp:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M7 12.5h10M9 16h6"/>',
+    web:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+    bk:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/>',
+    ag:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5"/>',
+    au:'<path d="M13 3 4 14h7l-1 7 9-11h-7z"/>',
+    saas:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+    dat:'<path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/>'
+  };
+  var SV=[
+    {k:'lp',kw:/landing|pagina|sitio|website|web ?site|web ?page|one ?page/,
+     n:{es:'Landing pages y sitios web',en:'Landing pages & websites'},
+     s:{es:'Rápidas, bilingües y hechas para captar clientes.',en:'Fast, bilingual and built to win customers.'},
+     a:{es:'Landing pages y sitios web claros y rápidos, en español e inglés, con formulario, chatbot y SEO para que te encuentren en Google. Esta misma página es un ejemplo.',en:'Clear, fast landing pages and websites, in English and Spanish, with a contact form, a chatbot and SEO so people find you on Google. This very page is an example.'}},
+    {k:'web',kw:/chat|bot|asistente|assistant/,
+     n:{es:'Chatbot para tu web',en:'Website chatbot'},
+     s:{es:'Responde dudas y capta clientes en tu sitio.',en:'Answers questions and captures leads on your site.'},
+     a:{es:'Un asistente como este en tu sitio, con la información de tu negocio: responde dudas, capta contactos y agenda reuniones, a cualquier hora.',en:'An assistant like this one on your site, loaded with your business information: it answers questions, captures leads and books meetings, at any hour.'}},
+    {k:'wa',kw:/whats|wsp|wasap|wpp/,
+     n:{es:'Bot de WhatsApp',en:'WhatsApp bot'},
+     s:{es:'Atiende, reserva y vende por WhatsApp, 24/7.',en:'Answers, books and sells on WhatsApp, 24/7.'},
+     a:{es:'Un asistente que atiende a tus clientes por WhatsApp a toda hora: responde preguntas, toma reservas y pedidos, hace seguimiento y te pasa la conversación cuando hace falta una persona.',en:'An assistant that looks after your customers on WhatsApp around the clock: it answers questions, takes bookings and orders, follows up, and hands the chat to you when a person is needed.'}},
+    {k:'bk',kw:/cita|agend|reserva|\bbook|appointment|calendar|calendario|turno|schedul/,
+     n:{es:'Agente de citas y reservas',en:'Booking & appointment agent'},
+     s:{es:'Agenda, confirma y reprograma por ti, 24/7.',en:'Books, confirms and reschedules for you, 24/7.'},
+     a:{es:'Un agente de IA que agenda citas y reservas por tu web o WhatsApp: revisa tu disponibilidad, confirma, manda recordatorios y reprograma o cancela cuando el cliente lo pide. HeyMesa, una app de BearStack, ya busca y reserva mesas en restaurantes.',en:'An AI agent that books appointments and reservations through your website or WhatsApp: it checks your availability, confirms, sends reminders, and reschedules or cancels when the customer asks. HeyMesa, one of BearStack’s apps, already finds and books restaurant tables.'}},
+    {k:'ag',kw:/agent/,
+     n:{es:'Agentes de IA',en:'AI agents'},
+     s:{es:'Hacen tareas completas: buscar, comparar, leer documentos.',en:'Do whole tasks: search, compare, read documents.'},
+     a:{es:'Agentes que hacen tareas completas por ti: buscan, comparan, leen documentos y actúan en tus sistemas. Vidacta, por ejemplo, convierte un video de YouTube en un curso completo.',en:'Agents that do whole tasks for you: they search, compare, read documents and act in your systems. Vidacta, for example, turns a YouTube video into a full course.'}},
+    {k:'au',kw:/automat|proceso|process|flujo|workflow|zapier|n8n|integra|correo|email|factura|invoice/,
+     n:{es:'Automatización de procesos',en:'Process automation'},
+     s:{es:'El trabajo repetitivo, hecho solo.',en:'Repetitive work that runs by itself.'},
+     a:{es:'Conectamos tu correo, planillas, formularios y sistemas para que el trabajo repetitivo se haga solo: reportes, facturas, seguimiento de clientes y alertas.',en:'We connect your email, spreadsheets, forms and systems so repetitive work runs by itself: reports, invoices, customer follow-ups and alerts.'}},
+    {k:'dat',kw:/dato|data|dashboard|analis|analy|excel|power ?bi|metric|kpi|solar|reporte|report/,
+     n:{es:'Análisis de datos',en:'Data analytics'},
+     s:{es:'Dashboards y modelos para decidir con datos.',en:'Dashboards and models to decide with data.'},
+     a:{es:'Dashboards y modelos que convierten tus datos en decisiones. Analizamos el rendimiento de plantas solares de gran escala con datos en vivo y machine learning.',en:'Dashboards and models that turn your data into decisions. We analyse the performance of utility-scale solar plants with live data and machine learning.'}},
+    {k:'vid',kw:/video|avatar|reel|tiktok|youtube|contenido|content|marketing/,
+     n:{es:'Videos con IA',en:'AI video'},
+     s:{es:'Avatar, voz y animación para marketing y redes.',en:'Avatar, voice and motion for marketing and social.'},
+     a:{es:'Videos con avatar, voz y animación hechos con IA, para marketing, cursos o redes. ManifestLifeAI crea videos personalizados, y el video de la tarjeta de esta página se hizo igual.',en:'Videos with an avatar, voiceover and motion made with AI, for marketing, courses or social. ManifestLifeAI makes personalised videos, and this page’s intro video was made the same way.'}},
+    {k:'saas',kw:/saas|plataforma|platform|suscrip|subscri|startup|producto|product|\bapp|movil|mobile|\bux\b|iphone|android|disen|design/,
+     n:{es:'Apps y SaaS a medida',en:'Custom apps & SaaS'},
+     s:{es:'Web y móvil, con usuarios y pagos.',en:'Web and mobile, with accounts and payments.'},
+     a:{es:'Diseñamos y lanzamos apps completas, web y móviles, con usuarios y pagos, del prototipo a la tienda de apps. Settlia ya está en la App Store y Comandia está en piloto con un café.',en:'We design and launch complete apps, web and mobile, with accounts and payments, from prototype to the app store. Settlia is live on the App Store and Comandia is piloting with a café.'}}
+  ];
+  // order used when matching typed text (more specific words first)
+  var MATCH=['wa','bk','ag','vid','dat','web','lp','au','saas'];
+  var CB={
+    hi:{es:'¡Hola! 👋 Soy el asistente de BearStack AI.',en:'Hi! 👋 I’m the BearStack AI assistant.'},
+    intro:{es:'En BearStack AI creamos landing pages, chatbots, agentes que agendan citas y apps a la medida de cada negocio. Cuéntame qué necesitas o elige un tema:',en:'BearStack AI builds landing pages, chatbots, booking agents and apps around each business. Tell me what you need or pick a topic:'},
+    price:{es:'Depende del alcance: cada proyecto se cotiza a la medida.',en:'It depends on the scope: every project is quoted to fit.'},
+    time:{es:'Depende del alcance. Te damos un plazo junto con la propuesta.',en:'It depends on the scope. We give you a timeline along with the proposal.'},
+    ask4:{es:'Para que te prepare una propuesta, ¿me cuentas qué necesitas?',en:'So he can put a proposal together, can you tell me what you need?'},
+    who:{es:'BearStack AI es un estudio de IA en Brisbane fundado por Patricio Abarca, ingeniero industrial con un Máster en IA en curso. Hemos lanzado 9 productos propios, desde bots hasta apps en la App Store.',en:'BearStack AI is an AI studio in Brisbane founded by Patricio Abarca, an industrial engineer studying a Master of AI. We have launched 9 products of our own, from bots to App Store apps.'},
+    hello:{es:'¡Hola! 😊 ¿En qué te puedo ayudar? Cuéntame qué necesitas o elige un tema.',en:'Hi! 😊 How can I help? Tell me what you need or pick a topic.'},
+    thanks:{es:'¡De nada! ¿Te ayudo con algo más?',en:'You’re welcome! Anything else I can help with?'},
+    unsure:{es:'Quiero entenderte bien. ¿Me cuentas un poco más de lo que necesitas? También puedes elegir un tema.',en:'I want to get this right. Could you tell me a bit more about what you need? You can also pick a topic.'},
+    offer:{es:'¿Quieres que le pase esto al equipo para que te prepare una propuesta? Solo me faltan tu nombre y tu email.',en:'Shall I pass this to the team so they can prepare a proposal? I just need your name and email.'},
+    yes:{es:'Sí, envíaselo',en:'Yes, send it'},
+    others:{es:'Ver otros servicios',en:'See other services'},
+    which:{es:'Claro, ¿cuál te interesa?',en:'Sure, which one are you interested in?'},
+    c1:{es:'Perfecto. ¿Cómo te llamas?',en:'Great. What’s your name?'},
+    ack:[{es:'Perfecto, eso se puede hacer.',en:'Great, that can be done.'},{es:'Entendido. Es un buen caso para automatizar con IA.',en:'Got it. That’s a good case for AI automation.'},{es:'Muy bien, tiene mucho sentido.',en:'Makes a lot of sense.'}],
+    talk:{es:'Hablemos →',en:'Let’s talk →'},
+    // contact conversation
+    want:{es:'Quiero hablar con el equipo',en:'I’d like to talk to the team'},
+    c0:{es:'¡Genial! Te hago 4 preguntas rápidas y se lo envío al equipo. ¿Cómo te llamas?',en:'Great! I’ll ask you 4 quick questions and send it to the team. What’s your name?'},
+    cEmail:{es:'¿A qué email te responde?',en:'Which email should he reply to?'},
+    cBad:{es:'Ese email no parece correcto. ¿Lo revisas?',en:'That email doesn’t look right. Could you check it?'},
+    cShort:{es:'Cuéntame un poco más, aunque sea una frase 🙂',en:'Tell me a bit more, even one sentence 🙂'},
+    cTopic:{es:'¿Sobre qué es? Elige una opción o escríbelo.',en:'What is it about? Pick one or type it.'},
+    cMsg:{es:'Cuéntame tu idea o lo que necesitas. Mientras más detalle, mejor.',en:'Tell me your idea or what you need. The more detail, the better.'},
+    cCheck:{es:'Revisa que esté todo bien:',en:'Check that everything looks right:'},
+    cSending:{es:'Enviando…',en:'Sending…'},
+    cFail:{es:'No se pudo enviar. Prueba de nuevo o escríbele por LinkedIn.',en:'It couldn’t be sent. Try again or message him on LinkedIn.'},
+    cAfter:{es:'Mientras tanto, ¿te muestro algo más?',en:'Meanwhile, want to see anything else?'},
+    cStop:{es:'Listo, lo dejamos. ¿Te muestro algo más?',en:'No problem, we’ll leave it there. Want to see anything else?'},
+    other:{es:'Otra cosa',en:'Something else'},
+    send:{es:'Enviar ✓',en:'Send ✓'},
+    redo:{es:'Corregir',en:'Change something'},
+    retry:{es:'Reintentar',en:'Try again'},
+    cancel:{es:'Cancelar',en:'Cancel'},
+    li:{es:'LinkedIn',en:'LinkedIn'}
+  };
+  var QQ={
+    lp:{es:'¿Para qué negocio es la página y qué quieres que haga el visitante?',en:'What business is the page for, and what should visitors do on it?'},
+    bk:{es:'¿Qué tipo de citas o reservas manejas y cómo las agendas hoy?',en:'What kind of appointments or bookings do you handle, and how do you take them today?'},
+    wa:{es:'¿Qué tipo de negocio tienes y qué te gustaría que resolviera el bot?',en:'What kind of business do you have, and what should the bot handle?'},
+    web:{es:'¿Qué es lo que más te preguntan tus clientes en el sitio?',en:'What do your customers ask most often on your site?'},
+    ag:{es:'¿Qué tarea te gustaría delegarle a un agente?',en:'Which task would you like to hand over to an agent?'},
+    au:{es:'¿Qué proceso te quita más tiempo hoy?',en:'Which process takes up most of your time today?'},
+    saas:{es:'¿Qué debería hacer la app y para quién es?',en:'What should the app do, and who is it for?'},
+    vid:{es:'¿Para qué usarías los videos: redes, cursos o publicidad?',en:'What would the videos be for: social media, courses or ads?'},
+    dat:{es:'¿Qué datos tienes hoy y qué te gustaría saber de ellos?',en:'What data do you have today, and what would you like to learn from it?'}
+  };
+  function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';}
+  function byK(k){for(var i=0;i<SV.length;i++){if(SV[i].k===k)return SV[i];}return null;}
+
+  var cb=document.getElementById('cb'), cbb=document.getElementById('cbb'), cbf=document.getElementById('cbf'), cbi=document.getElementById('cbi'),
+      fab=document.getElementById('cbfab'), tease=document.getElementById('cbtease');
+  var quiet=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var started=false, busy=false, touched=false, asked={};
+  function wait(ms){return new Promise(function(r){setTimeout(r,quiet?Math.min(ms,150):ms);});}
+  function down(){cbb.scrollTop=cbb.scrollHeight;}
+  function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;cbb.appendChild(d);down();return d;}
+  function bot(v){
+    var dots=add('cb-dots','<i></i><i></i><i></i>');
+    return wait(Math.min(1700,550+v.es.length*9)).then(function(){dots.remove();add('cb-m bot',t(v));return wait(250);});
+  }
+  function me(html){add('cb-m me',html);return wait(350);}
+  function qchips(){
+    var q=document.createElement('div');q.className='cb-q';
+    q.innerHTML=SV.filter(function(v){return !asked[v.k];}).map(function(v){return '<button type="button" data-k="'+v.k+'">'+t(v.n)+'</button>';}).join('')+
+      (Object.keys(asked).length?'<button type="button" class="go" data-k="talk">'+t(CB.talk)+'</button><button type="button" class="li" data-k="li">'+LI_SVG+t(CB.li)+'</button>':'');
+    cbb.appendChild(q);down();
+  }
+  function chipRow(list){
+    var q=document.createElement('div');q.className='cb-q';
+    q.innerHTML=list.map(function(c){return '<button type="button" data-k="'+c[0]+'"'+(c[2]?' class="'+c[2]+'"':'')+'>'+c[1]+'</button>';}).join('');
+    cbb.appendChild(q);down();
+  }
+  function clearChips(){[].slice.call(cbb.querySelectorAll('.cb-q')).forEach(function(q){q.remove();});}
+  // need = what the visitor told us about their case; it becomes the message sent to Patricio
+  var need=null, ackN=0;
+  function reply(v){
+    asked[v.k]=1;
+    need={k:v.k,text:need&&need.text||''};
+    return bot(v.a).then(function(){return bot(QQ[v.k]);}).then(function(){
+      busy=false; chipRow([['talk',t(CB.talk),'go'],['more',t(CB.others)]]);
+    });
+  }
+  function takeNeed(txt){
+    if(!need){need={k:null,text:''};}
+    need.text=need.text?need.text+String.fromCharCode(10)+txt:txt;
+    var a=CB.ack[ackN++%CB.ack.length];
+    return bot(a).then(function(){return bot(CB.offer);}).then(function(){
+      busy=false; chipRow([['lead',t(CB.yes),'go'],['more',t(CB.others)]]);
+    });
+  }
+  function leadFromNeed(){
+    if(!need||!need.text) return null;
+    var v=need.k&&byK(need.k);
+    return v?{topic:v.n.es+' / '+v.n.en,topicLabel:t(v.n),msg:need.text}:{msg:need.text};
+  }
+  function pick(k,said){
+    if(busy){ if(k==='talk'){touched=true;setTimeout(function(){pick(k,said);},300);} return; }
+    touched=true;
+    if(k==='talk'||k==='lead'){ startContact(leadFromNeed(),k==='lead'); return; }
+    if(k.indexOf('ct:')===0){ contactChip(k.slice(3)); return; }
+    if(k==='more'){ busy=true; clearChips(); me(t(CB.others)).then(function(){return bot(CB.which);}).then(function(){busy=false;qchips();}); return; }
+    var v=byK(k); if(!v) return;
+    busy=true; clearChips();
+    me(said?esc(said):t(v.n)).then(function(){return reply(v);});
+  }
+  cbb.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-k]'); if(!b) return;
+    if(b.getAttribute('data-k')==='li'){ window.open(LI_URL,'_blank','noopener'); return; }
+    pick(b.getAttribute('data-k'));
+  });
+  cbf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var txt=cbi.value.trim(); if(!txt||busy) return;
+    touched=true; cbi.value='';
+    if(ct){ contactInput(txt); return; }
+    var n=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    var short=n.length<28;
+    busy=true; clearChips();
+    var said=me(esc(txt));
+    function then(f){ said.then(f); }
+    if(short&&/^(hola|holi|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hi|hello|hey|good (morning|afternoon|evening))\b/.test(n)){
+      then(function(){return bot(CB.hello).then(function(){busy=false;qchips();});}); return;
+    }
+    if(short&&/gracias|thank|genial|perfecto|great|\bok\b|\bvale\b/.test(n)&&!need){
+      then(function(){return bot(CB.thanks).then(function(){busy=false;qchips();});}); return;
+    }
+    if(/precio|cuest|cost|price|cobr|valor|presupuesto|quote|budget|tarifa|rate|how much/.test(n)){
+      asked.__=1;
+      then(function(){return bot(CB.price).then(function(){return need&&need.text?bot(CB.offer).then(function(){busy=false;chipRow([['lead',t(CB.yes),'go'],['more',t(CB.others)]]);}):bot(CB.ask4).then(function(){need=need||{k:null,text:''};busy=false;chipRow([['talk',t(CB.talk),'go'],['more',t(CB.others)]]);});});}); return;
+    }
+    if(/cuanto (tiempo|demora|tarda)|plazo|demora|how long|timeline|deadline/.test(n)){
+      then(function(){return bot(CB.time).then(function(){return bot(CB.ask4);}).then(function(){need=need||{k:null,text:''};busy=false;chipRow([['talk',t(CB.talk),'go'],['more',t(CB.others)]]);});}); return;
+    }
+    if(/quien es|quien eres|who is|who are you|sobre patricio|about patricio|experiencia|experience/.test(n)){
+      then(function(){return bot(CB.who).then(function(){busy=false;qchips();});}); return;
+    }
+    var v=null; for(var i=0;i<MATCH.length;i++){var c=byK(MATCH[i]);if(c.kw.test(n)){v=c;break;}}
+    // a short message naming a service opens that service; anything longer is the visitor describing their case
+    if(v&&short&&!asked[v.k]){ then(function(){return reply(v);}); return; }
+    // a longer message that names a service already describes the case: explain the service, then offer to pass it on
+    if(v&&!asked[v.k]&&!(need&&need.k)){ asked[v.k]=1; need={k:v.k,text:need&&need.text||''}; then(function(){return bot(v.a).then(function(){return takeNeed(txt);});}); return; }
+    if(need||n.length>=18||v){ then(function(){return takeNeed(txt);}); return; }
+    then(function(){return bot(CB.unsure).then(function(){need={k:null,text:''};busy=false;qchips();});});
+  });
+  // ---- contact conversation (replaces the old Let's talk form) ----
+  var ct=null; // {step:'name'|'email'|'topic'|'msg'|'confirm'|'sending', d:{...}}
+  var PH={
+    name:{es:'Tu nombre',en:'Your name'}, email:{es:'tu@email.com',en:'you@email.com'},
+    topic:{es:'Elige arriba o escríbelo…',en:'Pick above or type it…'}, msg:{es:'Escribe tu idea…',en:'Write your idea…'}
+  };
+  function setInput(step){
+    var ph=step&&PH[step];
+    cbi.setAttribute('data-ph-es',ph?ph.es:'Escribe tu mensaje…');
+    cbi.setAttribute('data-ph-en',ph?ph.en:'Type a message…');
+    cbi.placeholder=cbi.getAttribute('data-ph-'+(root.getAttribute('data-lang')==='en'?'en':'es'));
+    cbi.type=step==='email'?'email':'text';
+    cbi.setAttribute('autocomplete',step==='email'?'email':step==='name'?'name':'off');
+    cbi.maxLength=step==='msg'?3000:200;
+    if(window.innerWidth>560||step){setTimeout(function(){cbi.focus({preventScroll:true});},30);}
+  }
+  function cancelChip(){chipRow([['ct:cancel',t(CB.cancel),'ghost']]);}
+  function ask(step,line){
+    ct.step=step; busy=true;
+    return bot(line).then(function(){
+      busy=false;
+      if(step==='topic'){
+        // topics the visitor already looked at come first
+        var list=SV.slice().sort(function(a,b){return (asked[b.k]?1:0)-(asked[a.k]?1:0);});
+        chipRow(list.map(function(v){return ['ct:tp:'+v.k,t(v.n)];}).concat([['ct:tp:other',t(CB.other)],['ct:cancel',t(CB.cancel),'ghost']]));
+      } else { cancelChip(); }
+      setInput(step);
+    });
+  }
+  function startContact(pre,yes){
+    if(ct){ setInput(ct.step==='confirm'?null:ct.step); return; }
+    touched=true; clearChips();
+    ct={step:'name',d:pre||{}}; need=null; busy=true;
+    me(t(yes?CB.yes:CB.want)).then(function(){return ask('name',pre?CB.c1:CB.c0);});
+  }
+  function afterEmail(){
+    var d=ct.d;
+    if(d.topic&&d.msg){ return confirmContact(); }
+    if(d.msg){ d.topic='Otro / Other'; d.topicLabel=t(CB.other); return confirmContact(); }
+    return d.topic?ask('msg',CB.cMsg):ask('topic',CB.cTopic);
+  }
+  function stopContact(line){
+    ct=null; need=null; setInput(null); busy=true;
+    bot(line).then(function(){busy=false;qchips();});
+  }
+  function contactInput(txt){
+    clearChips(); busy=true;
+    var d=ct.d;
+    me(esc(txt)).then(function(){
+      if(ct.step==='name'){ d.name=txt.slice(0,120); return ask('email',{es:'Gracias, '+d.name+'. '+CB.cEmail.es,en:'Thanks, '+d.name+'. '+CB.cEmail.en}); }
+      if(ct.step==='email'){
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt)){ return ask('email',CB.cBad); }
+        d.email=txt.slice(0,200); return afterEmail();
+      }
+      if(ct.step==='topic'){ d.topic=txt.slice(0,120); return ask('msg',CB.cMsg); }
+      if(ct.step==='msg'){
+        if(txt.length<8){ return ask('msg',CB.cShort); }
+        d.msg=txt; return confirmContact();
+      }
+      if(ct.step==='confirm'){ d.msg+=String.fromCharCode(10)+txt; return confirmContact(); }
+      busy=false;
+    });
+  }
+  function confirmContact(){
+    ct.step='confirm'; setInput(null); var d=ct.d;
+    return bot(CB.cCheck).then(function(){
+      add('cb-m bot card',
+        '<span class="k">'+t({es:'Nombre',en:'Name'})+'</span><b>'+esc(d.name)+'</b>'+
+        '<span class="k">Email</span><b>'+esc(d.email)+'</b>'+
+        '<span class="k">'+t({es:'Tema',en:'Topic'})+'</span><b>'+(d.topicLabel||esc(d.topic))+'</b>'+
+        '<span class="k">'+t({es:'Mensaje',en:'Message'})+'</span><p>'+esc(d.msg)+'</p>');
+      busy=false;
+      chipRow([['ct:send',t(CB.send),'go'],['ct:redo',t(CB.redo)],['ct:cancel',t(CB.cancel),'ghost']]);
+    });
+  }
+  function contactChip(a){
+    if(!ct) return;
+    clearChips();
+    if(a==='cancel'){ me(t(CB.cancel)).then(function(){stopContact(CB.cStop);}); return; }
+    if(a.indexOf('tp:')===0&&ct.step==='topic'){
+      var k=a.slice(3), v=byK(k), lab=v?t(v.n):t(CB.other);
+      ct.d.topic=v?v.n.es+' / '+v.n.en:'Otro / Other'; ct.d.topicLabel=lab;
+      busy=true; me(lab).then(function(){return ask('msg',CB.cMsg);}); return;
+    }
+    if(a==='redo'){ ct.d={}; busy=true; me(t(CB.redo)).then(function(){return ask('name',{es:'Partamos de nuevo. ¿Cómo te llamas?',en:'Let’s start again. What’s your name?'});}); return; }
+    if(a==='send'||a==='retry'){ sendContact(); }
+  }
+  function sendContact(){
+    var d=ct.d; ct.step='sending'; busy=true;
+    if(document.getElementById('cbhp').checked){ return; } // bot filled the hidden box
+    var dots=add('cb-dots','<i></i><i></i><i></i>');
+    var seen=Object.keys(asked).filter(function(k){return k!=='__';}).map(function(k){var v=byK(k);return v?v.n.en:k;}).join(', ');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:'Let’s talk (chat): '+d.name+' ('+d.topic+')',from_name:'BearStack AI',
+        name:d.name,email:d.email,replyto:d.email,topic:d.topic,message:d.msg,looked_at:seen||'-',language:root.getAttribute('data-lang'),botcheck:''})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.success){throw new Error(j.message||r.status);}});})
+    .then(function(){
+      dots.remove(); var email=d.email; ct=null;
+      return bot({es:'¡Listo! ✓ Se lo envié al equipo. Te respondemos a '+email+' pronto.',en:'Done! ✓ I sent it to the team. We’ll reply to '+email+' soon.'})
+        .then(function(){return bot(CB.cAfter);}).then(function(){busy=false;qchips();});
+    })
+    .catch(function(){
+      dots.remove(); ct.step='confirm';
+      return bot(CB.cFail).then(function(){
+        busy=false;
+        chipRow([['ct:retry',t(CB.retry),'go'],['li',LI_SVG+t(CB.li),'li'],['ct:cancel',t(CB.cancel),'ghost']]);
+      });
+    });
+  }
+
+  // the first time it opens: greeting and topics; then it waits for the visitor
+  function start(){
+    started=true; busy=true;
+    bot(CB.hi).then(function(){return bot(CB.intro);}).then(function(){busy=false;qchips();});
+  }
+  function openChat(k){
+    tease.hidden=true; cb.hidden=false; fab.setAttribute('aria-expanded','true'); fab.classList.add('open');
+    if(!started){ if(k){touched=true;started=true;busy=true;bot(CB.hi).then(function(){busy=false;pick(k);});} else start(); }
+    else if(k==='talk'&&ct){ startContact(); }
+    else if(k){ pick(k); }
+    if(window.innerWidth>560){setTimeout(function(){cbi.focus({preventScroll:true});},50);}
+  }
+  function closeChat(){ cb.hidden=true; fab.setAttribute('aria-expanded','false'); fab.classList.remove('open'); fab.focus(); }
+  fab.addEventListener('click',function(){ if(cb.hidden) openChat(); else closeChat(); });
+  document.getElementById('cbx').addEventListener('click',closeChat);
+  cbi.addEventListener('input',function(){touched=true;});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!cb.hidden&&vm.hidden) closeChat(); });
+  document.getElementById('cbtgo').addEventListener('click',function(){openChat();});
+  document.getElementById('cbtx').addEventListener('click',function(){tease.hidden=true;});
+  // services grid on What I Built: each card opens the chat on that topic
+  var grid=document.getElementById('svcgrid');
+  grid.innerHTML=SV.map(function(v){return '<button class="svc-card" type="button" data-k="'+v.k+'"><span class="ic">'+svg(v.k)+'</span><span><b>'+t(v.n)+'</b><small>'+t(v.s)+'</small></span></button>';}).join('');
+  grid.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b){openChat(b.getAttribute('data-k'));}});
+  // realistic mini app mockups for each service (16:9 SVG, both languages inside); used by the home carousel and the Services page
+  var MKS={"lp": "<rect x=\"20\" y=\"14\" width=\"280\" height=\"152\" rx=\"10\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.16)\"/><path d=\"M20 34h280\" stroke=\"rgba(255,255,255,.1)\"/><circle cx=\"33\" cy=\"24\" r=\"3\" fill=\"#ff5f57\"/><circle cx=\"43\" cy=\"24\" r=\"3\" fill=\"#febc2e\"/><circle cx=\"53\" cy=\"24\" r=\"3\" fill=\"#28c840\"/><rect x=\"100\" y=\"18\" width=\"120\" height=\"12\" rx=\"6\" fill=\"rgba(255,255,255,.08)\"/><text x=\"160\" y=\"27\" font-size=\"7.5\" fill=\"rgba(255,255,255,.6)\" text-anchor=\"middle\">cafedelpuerto.com.au</text><text x=\"34\" y=\"51\" font-size=\"8\" font-weight=\"600\">Café del Puerto</text><rect x=\"214\" y=\"46\" width=\"18\" height=\"3\" rx=\"1.5\" fill=\"rgba(255,255,255,.3)\"/><rect x=\"238\" y=\"46\" width=\"18\" height=\"3\" rx=\"1.5\" fill=\"rgba(255,255,255,.3)\"/><rect x=\"262\" y=\"46\" width=\"22\" height=\"3\" rx=\"1.5\" fill=\"rgba(255,255,255,.3)\"/><g class=\"pop\"><text x=\"34\" y=\"80\" lang=\"es\" font-size=\"15\" font-weight=\"600\">Desayunos frente</text><text x=\"34\" y=\"80\" lang=\"en\" font-size=\"15\" font-weight=\"600\">Breakfast by</text><text x=\"34\" y=\"98\" lang=\"es\" font-size=\"15\" font-weight=\"600\">al mar</text><text x=\"34\" y=\"98\" lang=\"en\" font-size=\"15\" font-weight=\"600\">the water</text></g><g class=\"pop d1\"><text x=\"34\" y=\"114\" lang=\"es\" font-size=\"7.5\" fill=\"rgba(255,255,255,.6)\">Abierto todos los días · 7 a 15 h</text><text x=\"34\" y=\"114\" lang=\"en\" font-size=\"7.5\" fill=\"rgba(255,255,255,.6)\">Open daily · 7am to 3pm</text></g><g class=\"pop d2\"><rect x=\"34\" y=\"124\" width=\"78\" height=\"20\" rx=\"10\" fill=\"#2998D9\"/><text x=\"73\" y=\"137\" lang=\"es\" font-size=\"8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">Reservar mesa</text><text x=\"73\" y=\"137\" lang=\"en\" font-size=\"8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">Book a table</text></g><g class=\"pop d3\"><rect x=\"186\" y=\"60\" width=\"98\" height=\"90\" rx=\"8\" fill=\"#4FA3C9\"/><circle cx=\"256\" cy=\"84\" r=\"10\" fill=\"#FCE38A\"/><path d=\"M190 120l20-18 14 10 14-9 20 17z\" fill=\"#2b4d5e\"/><rect x=\"186\" y=\"118\" width=\"98\" height=\"32\" rx=\"8\" fill=\"#1f5f7a\"/><rect x=\"186\" y=\"118\" width=\"98\" height=\"12\" fill=\"#1f5f7a\"/></g><g transform=\"translate(150 158)\"><path class=\"cur\" style=\"--cx:-62px;--cy:-26px\" d=\"M0 0v13l3.6-3.4 2.8 5.6 2.6-1.3-2.8-5.5h5z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\".8\"/></g>", "web": "<rect x=\"20\" y=\"14\" width=\"280\" height=\"152\" rx=\"10\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.16)\"/><text x=\"34\" y=\"44\" lang=\"es\" font-size=\"10\" font-weight=\"600\">Clínica Dental Sur</text><text x=\"34\" y=\"44\" lang=\"en\" font-size=\"10\" font-weight=\"600\">Southside Dental</text><rect x=\"34\" y=\"54\" width=\"92\" height=\"4\" rx=\"2\" fill=\"rgba(255,255,255,.14)\"/><rect x=\"34\" y=\"64\" width=\"74\" height=\"4\" rx=\"2\" fill=\"rgba(255,255,255,.14)\"/><rect x=\"34\" y=\"80\" width=\"56\" height=\"14\" rx=\"7\" fill=\"rgba(255,255,255,.14)\"/><rect x=\"34\" y=\"108\" width=\"100\" height=\"44\" rx=\"6\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"146\" y=\"22\" width=\"144\" height=\"136\" rx=\"10\" fill=\"#151515\" stroke=\"rgba(255,255,255,.18)\"/><circle cx=\"162\" cy=\"38\" r=\"7\" fill=\"#2998D9\"/><text x=\"175\" y=\"36\" lang=\"es\" font-size=\"8\" font-weight=\"600\">Asistente</text><text x=\"175\" y=\"36\" lang=\"en\" font-size=\"8\" font-weight=\"600\">Assistant</text><circle cx=\"177\" cy=\"44\" r=\"2\" fill=\"#4ade80\"/><text x=\"182\" y=\"46.5\" lang=\"es\" font-size=\"6.5\" fill=\"#4ade80\">En línea</text><text x=\"182\" y=\"46.5\" lang=\"en\" font-size=\"6.5\" fill=\"#4ade80\">Online</text><path d=\"M146 54h144\" stroke=\"rgba(255,255,255,.1)\"/><g class=\"pop\"><rect x=\"192\" y=\"62\" width=\"90\" height=\"20\" rx=\"10\" fill=\"#2998D9\"/><text x=\"237\" y=\"75\" lang=\"es\" font-size=\"7.5\" fill=\"#000\" text-anchor=\"middle\">¿Abren el domingo?</text><text x=\"237\" y=\"75\" lang=\"en\" font-size=\"7.5\" fill=\"#000\" text-anchor=\"middle\">Open on Sunday?</text></g><g class=\"blip d1\"><rect x=\"154\" y=\"90\" width=\"34\" height=\"16\" rx=\"8\" fill=\"#262626\"/><circle class=\"bob\" cx=\"163\" cy=\"98\" r=\"2\" fill=\"#aaa\"/><circle class=\"bob b2\" cx=\"171\" cy=\"98\" r=\"2\" fill=\"#aaa\"/><circle class=\"bob b3\" cx=\"179\" cy=\"98\" r=\"2\" fill=\"#aaa\"/></g><g class=\"pop d3\"><rect x=\"154\" y=\"90\" width=\"118\" height=\"30\" rx=\"10\" fill=\"#262626\"/><text x=\"162\" y=\"102\" lang=\"es\" font-size=\"7.5\">Sí, de 9 a 14 h.</text><text x=\"162\" y=\"102\" lang=\"en\" font-size=\"7.5\">Yes, 9am to 2pm.</text><text x=\"162\" y=\"113\" lang=\"es\" font-size=\"7.5\">¿Te reservo una hora?</text><text x=\"162\" y=\"113\" lang=\"en\" font-size=\"7.5\">Want me to book you in?</text></g><rect x=\"154\" y=\"134\" width=\"128\" height=\"16\" rx=\"8\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.14)\"/><text x=\"162\" y=\"145\" lang=\"es\" font-size=\"6.5\" fill=\"rgba(255,255,255,.4)\">Escribe un mensaje…</text><text x=\"162\" y=\"145\" lang=\"en\" font-size=\"6.5\" fill=\"rgba(255,255,255,.4)\">Type a message…</text>", "wa": "<rect x=\"104\" y=\"6\" width=\"112\" height=\"168\" rx=\"16\" fill=\"#0b141a\" stroke=\"rgba(255,255,255,.2)\"/><path d=\"M104 22a16 16 0 0 1 16-16h80a16 16 0 0 1 16 16v14H104z\" fill=\"#1f2c34\"/><circle cx=\"120\" cy=\"24\" r=\"7\" fill=\"#F7A06E\"/><text x=\"132\" y=\"22\" lang=\"es\" font-size=\"7.5\" font-weight=\"600\">Peluquería Ana</text><text x=\"132\" y=\"22\" lang=\"en\" font-size=\"7.5\" font-weight=\"600\">Ana’s Salon</text><text x=\"132\" y=\"31\" lang=\"es\" font-size=\"6\" fill=\"rgba(255,255,255,.6)\">en línea</text><text x=\"132\" y=\"31\" lang=\"en\" font-size=\"6\" fill=\"rgba(255,255,255,.6)\">online</text><g class=\"pop\"><rect x=\"112\" y=\"44\" width=\"84\" height=\"24\" rx=\"6\" fill=\"#1f2c34\"/><text x=\"118\" y=\"54\" lang=\"es\" font-size=\"6.8\">¡Hola! ¿Tienes hora</text><text x=\"118\" y=\"54\" lang=\"en\" font-size=\"6.8\">Hi! Any time free</text><text x=\"118\" y=\"63\" lang=\"es\" font-size=\"6.8\">para mañana?</text><text x=\"118\" y=\"63\" lang=\"en\" font-size=\"6.8\">tomorrow?</text></g><g class=\"pop d2\"><rect x=\"124\" y=\"74\" width=\"86\" height=\"24\" rx=\"6\" fill=\"#005c4b\"/><text x=\"130\" y=\"84\" lang=\"es\" font-size=\"6.8\">Sí 😊 10:00 o 15:30.</text><text x=\"130\" y=\"84\" lang=\"en\" font-size=\"6.8\">Yes 😊 10am or 3:30pm.</text><text x=\"130\" y=\"93\" lang=\"es\" font-size=\"6.8\">¿Cuál prefieres?</text><text x=\"130\" y=\"93\" lang=\"en\" font-size=\"6.8\">Which suits you?</text><path d=\"M193 93l1.8 1.8 3.2-3.2M197 93l1.8 1.8 3.2-3.2\" fill=\"none\" stroke=\"#53bdeb\" stroke-width=\"1.1\"/></g><g class=\"pop d3\"><rect x=\"112\" y=\"104\" width=\"46\" height=\"16\" rx=\"6\" fill=\"#1f2c34\"/><text x=\"118\" y=\"115\" lang=\"es\" font-size=\"6.8\">10:00 🙌</text><text x=\"118\" y=\"115\" lang=\"en\" font-size=\"6.8\">10am 🙌</text></g><g class=\"pop d4\"><rect x=\"124\" y=\"126\" width=\"86\" height=\"24\" rx=\"6\" fill=\"#005c4b\"/><text x=\"130\" y=\"136\" lang=\"es\" font-size=\"6.8\">Listo, te espero ✂️</text><text x=\"130\" y=\"136\" lang=\"en\" font-size=\"6.8\">Booked, see you ✂️</text><text x=\"130\" y=\"145\" lang=\"es\" font-size=\"6.8\">Te aviso mañana.</text><text x=\"130\" y=\"145\" lang=\"en\" font-size=\"6.8\">I’ll remind you.</text></g><rect x=\"110\" y=\"156\" width=\"88\" height=\"12\" rx=\"6\" fill=\"#1f2c34\"/><circle cx=\"206\" cy=\"162\" r=\"6\" fill=\"#00a884\"/><g class=\"pop d5\"><rect x=\"226\" y=\"40\" width=\"72\" height=\"22\" rx=\"11\" fill=\"rgba(37,211,102,.14)\" stroke=\"#25D366\"/><text x=\"262\" y=\"54.5\" lang=\"es\" font-size=\"7.5\" fill=\"#25D366\" text-anchor=\"middle\">Responde 24/7</text><text x=\"262\" y=\"54.5\" lang=\"en\" font-size=\"7.5\" fill=\"#25D366\" text-anchor=\"middle\">Replies 24/7</text></g><g class=\"pop d5\"><rect x=\"18\" y=\"118\" width=\"80\" height=\"22\" rx=\"11\" fill=\"rgba(255,255,255,.06)\" stroke=\"rgba(255,255,255,.2)\"/><text x=\"58\" y=\"132.5\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\">+3 reservas hoy</text><text x=\"58\" y=\"132.5\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\">+3 bookings today</text></g>", "bk": "<rect x=\"20\" y=\"14\" width=\"280\" height=\"152\" rx=\"10\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.16)\"/><text x=\"34\" y=\"33\" lang=\"es\" font-size=\"9\" font-weight=\"600\">Agenda · esta semana</text><text x=\"34\" y=\"33\" lang=\"en\" font-size=\"9\" font-weight=\"600\">Calendar · this week</text><text x=\"72\" y=\"48\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Lun</text><text x=\"72\" y=\"48\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Mon</text><text x=\"120\" y=\"48\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Mar</text><text x=\"120\" y=\"48\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Tue</text><text x=\"168\" y=\"48\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Mié</text><text x=\"168\" y=\"48\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Wed</text><text x=\"216\" y=\"48\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Jue</text><text x=\"216\" y=\"48\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Thu</text><text x=\"264\" y=\"48\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Vie</text><text x=\"264\" y=\"48\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\" fill=\"rgba(255,255,255,.55)\">Fri</text><text x=\"30\" y=\"68\" font-size=\"6.5\" fill=\"rgba(255,255,255,.45)\">9:00</text><rect x=\"50\" y=\"56\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(41,152,217,.28)\"/><rect x=\"98\" y=\"56\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"146\" y=\"56\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"194\" y=\"56\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(41,152,217,.28)\"/><rect x=\"242\" y=\"56\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><text x=\"30\" y=\"90\" font-size=\"6.5\" fill=\"rgba(255,255,255,.45)\">10:00</text><rect x=\"50\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"98\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"146\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"194\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"242\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><text x=\"30\" y=\"112\" font-size=\"6.5\" fill=\"rgba(255,255,255,.45)\">11:00</text><rect x=\"50\" y=\"100\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"98\" y=\"100\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"146\" y=\"100\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(41,152,217,.28)\"/><rect x=\"194\" y=\"100\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"242\" y=\"100\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><text x=\"30\" y=\"134\" font-size=\"6.5\" fill=\"rgba(255,255,255,.45)\">12:00</text><rect x=\"50\" y=\"122\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"98\" y=\"122\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(41,152,217,.28)\"/><rect x=\"146\" y=\"122\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"194\" y=\"122\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,.05)\"/><rect x=\"242\" y=\"122\" width=\"44\" height=\"18\" rx=\"4\" fill=\"rgba(41,152,217,.28)\"/><g class=\"pop d1\"><rect x=\"98\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#2998D9\"/><text x=\"120\" y=\"90\" lang=\"es\" font-size=\"6.8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">J. Pérez</text><text x=\"120\" y=\"90\" lang=\"en\" font-size=\"6.8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">J. Smith</text></g><g class=\"pop d2\"><rect x=\"140\" y=\"144\" width=\"152\" height=\"18\" rx=\"9\" fill=\"#10261a\" stroke=\"#4ade80\"/><text x=\"216\" y=\"156\" lang=\"es\" font-size=\"6.8\" fill=\"#4ade80\" text-anchor=\"middle\">✓ Confirmada · recordatorio enviado</text><text x=\"216\" y=\"156\" lang=\"en\" font-size=\"6.8\" fill=\"#4ade80\" text-anchor=\"middle\">✓ Confirmed · reminder sent</text></g>", "ag": "<rect x=\"20\" y=\"14\" width=\"280\" height=\"152\" rx=\"10\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.16)\"/><circle cx=\"38\" cy=\"33\" r=\"9\" fill=\"#2998D9\"/><rect x=\"33.5\" y=\"30\" width=\"3\" height=\"4\" rx=\"1\" fill=\"#000\"/><rect x=\"39.5\" y=\"30\" width=\"3\" height=\"4\" rx=\"1\" fill=\"#000\"/><text x=\"54\" y=\"31\" lang=\"es\" font-size=\"9\" font-weight=\"600\">Agente de compras</text><text x=\"54\" y=\"31\" lang=\"en\" font-size=\"9\" font-weight=\"600\">Purchasing agent</text><text x=\"54\" y=\"41\" lang=\"es\" font-size=\"7\" fill=\"rgba(255,255,255,.55)\">Tarea: comparar proveedores</text><text x=\"54\" y=\"41\" lang=\"en\" font-size=\"7\" fill=\"rgba(255,255,255,.55)\">Task: compare suppliers</text><text x=\"288\" y=\"31\" lang=\"es\" font-size=\"7\" fill=\"#4ade80\" text-anchor=\"end\" class=\"pop d5\">Listo en 2 min</text><text x=\"288\" y=\"31\" lang=\"en\" font-size=\"7\" fill=\"#4ade80\" text-anchor=\"end\" class=\"pop d5\">Done in 2 min</text><circle cx=\"40\" cy=\"62\" r=\"7\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\"/><path class=\"draw d1\" style=\"--l:12\" d=\"M36.6 62l2.4 2.4 4.6-4.8\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"pop d1\"><text x=\"56\" y=\"65\" lang=\"es\" font-size=\"8\">Buscó 12 proveedores en la web</text><text x=\"56\" y=\"65\" lang=\"en\" font-size=\"8\">Searched 12 suppliers online</text></g><circle cx=\"40\" cy=\"84\" r=\"7\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\"/><path class=\"draw d2\" style=\"--l:12\" d=\"M36.6 84l2.4 2.4 4.6-4.8\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"pop d2\"><text x=\"56\" y=\"87\" lang=\"es\" font-size=\"8\">Comparó precios y plazos</text><text x=\"56\" y=\"87\" lang=\"en\" font-size=\"8\">Compared prices and lead times</text></g><circle cx=\"40\" cy=\"106\" r=\"7\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\"/><path class=\"draw d3\" style=\"--l:12\" d=\"M36.6 106l2.4 2.4 4.6-4.8\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"pop d3\"><text x=\"56\" y=\"109\" lang=\"es\" font-size=\"8\">Leyó 3 contratos en PDF</text><text x=\"56\" y=\"109\" lang=\"en\" font-size=\"8\">Read 3 contracts (PDF)</text></g><circle cx=\"40\" cy=\"128\" r=\"7\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\"/><path class=\"draw d4\" style=\"--l:12\" d=\"M36.6 128l2.4 2.4 4.6-4.8\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"pop d4\"><text x=\"56\" y=\"131\" lang=\"es\" font-size=\"8\">Te envió el resumen por email</text><text x=\"56\" y=\"131\" lang=\"en\" font-size=\"8\">Emailed you the summary</text></g><rect x=\"40\" y=\"150\" width=\"244\" height=\"5\" rx=\"2.5\" fill=\"rgba(255,255,255,.1)\"/><rect class=\"fill\" x=\"40\" y=\"150\" width=\"244\" height=\"5\" rx=\"2.5\" fill=\"#2998D9\"/>", "au": "<text x=\"22\" y=\"30\" lang=\"es\" font-size=\"9.5\" font-weight=\"600\">Cada cliente nuevo, sin tocar nada</text><text x=\"22\" y=\"30\" lang=\"en\" font-size=\"9.5\" font-weight=\"600\">Every new lead, hands-free</text><text x=\"22\" y=\"43\" lang=\"es\" font-size=\"7\" fill=\"rgba(255,255,255,.55)\">Se guarda, se avisa y se responde solo</text><text x=\"22\" y=\"43\" lang=\"en\" font-size=\"7\" fill=\"rgba(255,255,255,.55)\">Saved, flagged and answered automatically</text><rect x=\"22\" y=\"62\" width=\"74\" height=\"62\" rx=\"10\" fill=\"#111\" stroke=\"rgba(255,255,255,.18)\"/><rect x=\"123\" y=\"62\" width=\"74\" height=\"62\" rx=\"10\" fill=\"#111\" stroke=\"rgba(255,255,255,.18)\"/><rect x=\"224\" y=\"62\" width=\"74\" height=\"62\" rx=\"10\" fill=\"#111\" stroke=\"rgba(255,255,255,.18)\"/><rect x=\"47\" y=\"72\" width=\"24\" height=\"22\" rx=\"3\" fill=\"none\" stroke=\"rgba(255,255,255,.6)\"/><path d=\"M51 79h16M51 84h16M51 89h9\" stroke=\"rgba(255,255,255,.6)\"/><rect x=\"148\" y=\"72\" width=\"24\" height=\"22\" rx=\"3\" fill=\"none\" stroke=\"#34A853\"/><path d=\"M148 79h24M148 86h24M156 72v22M164 72v22\" stroke=\"#34A853\"/><rect x=\"249\" y=\"74\" width=\"24\" height=\"18\" rx=\"3\" fill=\"none\" stroke=\"#fff\"/><path d=\"M249 75l12 9 12-9\" fill=\"none\" stroke=\"#fff\"/><text x=\"59\" y=\"112\" lang=\"es\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Formulario</text><text x=\"59\" y=\"112\" lang=\"en\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Web form</text><text x=\"160\" y=\"112\" lang=\"es\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Planilla</text><text x=\"160\" y=\"112\" lang=\"en\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Spreadsheet</text><text x=\"261\" y=\"112\" lang=\"es\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Email + CRM</text><text x=\"261\" y=\"112\" lang=\"en\" font-size=\"7.5\" font-weight=\"600\" text-anchor=\"middle\">Email + CRM</text><path d=\"M96 93h27M197 93h27\" stroke=\"rgba(255,255,255,.25)\" stroke-dasharray=\"3 3\"/><circle class=\"run\" style=\"--dx:27px\" cx=\"96\" cy=\"93\" r=\"3.5\" fill=\"#2998D9\"/><circle class=\"run d2\" style=\"--dx:27px\" cx=\"197\" cy=\"93\" r=\"3.5\" fill=\"#2998D9\"/><g class=\"pop d1\"><circle cx=\"92\" cy=\"66\" r=\"6\" fill=\"#4ade80\"/><path d=\"M89 66l2 2 4-4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/></g><g class=\"pop d3\"><circle cx=\"193\" cy=\"66\" r=\"6\" fill=\"#4ade80\"/><path d=\"M190 66l2 2 4-4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/></g><g class=\"pop d4\"><circle cx=\"294\" cy=\"66\" r=\"6\" fill=\"#4ade80\"/><path d=\"M291 66l2 2 4-4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/></g><g class=\"pop d5\"><rect x=\"224\" y=\"138\" width=\"74\" height=\"22\" rx=\"11\" fill=\"rgba(74,222,128,.14)\" stroke=\"#4ade80\"/><text x=\"261\" y=\"152.5\" lang=\"es\" font-size=\"8\" fill=\"#4ade80\" font-weight=\"600\" text-anchor=\"middle\">+1 cliente</text><text x=\"261\" y=\"152.5\" lang=\"en\" font-size=\"8\" fill=\"#4ade80\" font-weight=\"600\" text-anchor=\"middle\">+1 lead</text></g><text x=\"22\" y=\"153\" font-size=\"7\" fill=\"rgba(255,255,255,.4)\">Gmail · Sheets · HubSpot</text>", "dat": "<rect x=\"20\" y=\"14\" width=\"280\" height=\"152\" rx=\"10\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.16)\"/><text x=\"34\" y=\"34\" lang=\"es\" font-size=\"8\" fill=\"rgba(255,255,255,.6)\">Ventas · noviembre</text><text x=\"34\" y=\"34\" lang=\"en\" font-size=\"8\" fill=\"rgba(255,255,255,.6)\">Sales · November</text><text x=\"286\" y=\"34\" lang=\"es\" font-size=\"6.5\" text-anchor=\"end\" fill=\"rgba(255,255,255,.4)\">Actualizado hace 1 min</text><text x=\"286\" y=\"34\" lang=\"en\" font-size=\"6.5\" text-anchor=\"end\" fill=\"rgba(255,255,255,.4)\">Updated 1 min ago</text><g class=\"pop\"><text x=\"34\" y=\"58\" lang=\"es\" font-size=\"19\" font-weight=\"600\">$48.230</text><text x=\"34\" y=\"58\" lang=\"en\" font-size=\"19\" font-weight=\"600\">$48,230</text></g><g class=\"pop d1\"><text x=\"122\" y=\"57\" lang=\"es\" font-size=\"9\" fill=\"#4ade80\" font-weight=\"600\">▲ 12%</text><text x=\"122\" y=\"57\" lang=\"en\" font-size=\"9\" fill=\"#4ade80\" font-weight=\"600\">▲ 12%</text></g><rect class=\"grow d1\" x=\"36\" y=\"128\" width=\"16\" height=\"26\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d1\" x=\"61\" y=\"116\" width=\"16\" height=\"38\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d2\" x=\"86\" y=\"122\" width=\"16\" height=\"32\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d2\" x=\"111\" y=\"106\" width=\"16\" height=\"48\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d3\" x=\"136\" y=\"110\" width=\"16\" height=\"44\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d3\" x=\"161\" y=\"98\" width=\"16\" height=\"56\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d4\" x=\"186\" y=\"102\" width=\"16\" height=\"52\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d4\" x=\"211\" y=\"88\" width=\"16\" height=\"66\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d5\" x=\"236\" y=\"92\" width=\"16\" height=\"62\" rx=\"3\" fill=\"rgba(41,152,217,.5)\"/><rect class=\"grow d5\" x=\"261\" y=\"76\" width=\"16\" height=\"78\" rx=\"3\" fill=\"#2998D9\"/><polyline class=\"draw d3\" style=\"--l:320\" points=\"44,120 69,108 94,114 119,98 144,102 169,90 194,94 219,80 244,84 269,68\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\" stroke-opacity=\".9\"/>", "vid": "<rect x=\"30\" y=\"10\" width=\"260\" height=\"146\" rx=\"10\" fill=\"#0d1b24\" stroke=\"rgba(255,255,255,.18)\"/><circle cx=\"250\" cy=\"44\" r=\"40\" fill=\"rgba(79,163,201,.15)\"/><path d=\"M110 156c4-30 26-44 50-44s46 14 50 44z\" fill=\"#2998D9\"/><circle cx=\"160\" cy=\"76\" r=\"24\" fill=\"#E9B98F\"/><path d=\"M136 72c0-16 11-26 24-26s24 10 24 26c-4-8-12-12-24-12s-20 4-24 12z\" fill=\"#3b2a20\"/><circle cx=\"151\" cy=\"78\" r=\"2\" fill=\"#222\"/><circle cx=\"169\" cy=\"78\" r=\"2\" fill=\"#222\"/><ellipse class=\"talk\" cx=\"160\" cy=\"89\" rx=\"5\" ry=\"2.2\" fill=\"#7a3b2e\"/><rect x=\"42\" y=\"20\" width=\"58\" height=\"16\" rx=\"8\" fill=\"rgba(232,88,79,.18)\"/><circle class=\"pulse\" cx=\"52\" cy=\"28\" r=\"3\" fill=\"#E8584F\"/><text x=\"59\" y=\"31\" lang=\"es\" font-size=\"7\" font-weight=\"600\" fill=\"#E8584F\">IA · 0:12</text><text x=\"59\" y=\"31\" lang=\"en\" font-size=\"7\" font-weight=\"600\" fill=\"#E8584F\">AI · 0:12</text><g class=\"pop d1\"><rect x=\"232\" y=\"20\" width=\"24\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,.1)\"/><text x=\"244\" y=\"30\" font-size=\"6.5\" text-anchor=\"middle\">9:16</text><rect x=\"260\" y=\"20\" width=\"24\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,.1)\"/><text x=\"272\" y=\"30\" font-size=\"6.5\" text-anchor=\"middle\">16:9</text></g><g class=\"pop d2\"><rect x=\"64\" y=\"122\" width=\"192\" height=\"20\" rx=\"6\" fill=\"rgba(0,0,0,.65)\"/><text x=\"160\" y=\"135.5\" lang=\"es\" font-size=\"8\" text-anchor=\"middle\">Hola, te lo explico en 30 segundos</text><text x=\"160\" y=\"135.5\" lang=\"en\" font-size=\"8\" text-anchor=\"middle\">Hi, here’s the idea in 30 seconds</text></g><rect x=\"30\" y=\"164\" width=\"260\" height=\"4\" rx=\"2\" fill=\"rgba(255,255,255,.15)\"/><rect class=\"fill\" x=\"30\" y=\"164\" width=\"260\" height=\"4\" rx=\"2\" fill=\"#2998D9\"/>", "saas": "<rect x=\"108\" y=\"6\" width=\"104\" height=\"168\" rx=\"16\" fill=\"#0b0b0b\" stroke=\"rgba(255,255,255,.2)\"/><rect x=\"146\" y=\"11\" width=\"28\" height=\"5\" rx=\"2.5\" fill=\"rgba(255,255,255,.15)\"/><text x=\"118\" y=\"32\" lang=\"es\" font-size=\"8.5\" font-weight=\"600\">Viaje a la playa</text><text x=\"118\" y=\"32\" lang=\"en\" font-size=\"8.5\" font-weight=\"600\">Beach trip</text><text x=\"118\" y=\"42\" lang=\"es\" font-size=\"6.3\" fill=\"rgba(255,255,255,.55)\">4 personas · 3 gastos</text><text x=\"118\" y=\"42\" lang=\"en\" font-size=\"6.3\" fill=\"rgba(255,255,255,.55)\">4 people · 3 expenses</text><g class=\"pop d1\"><rect x=\"116\" y=\"50\" width=\"88\" height=\"18\" rx=\"6\" fill=\"#161616\"/><circle cx=\"126\" cy=\"59\" r=\"5\" fill=\"#F7A06E\"/><text x=\"136\" y=\"62\" lang=\"es\" font-size=\"7\">Cena</text><text x=\"136\" y=\"62\" lang=\"en\" font-size=\"7\">Dinner</text><text x=\"198\" y=\"62\" font-size=\"7\" font-weight=\"600\" text-anchor=\"end\">$84</text></g><g class=\"pop d2\"><rect x=\"116\" y=\"72\" width=\"88\" height=\"18\" rx=\"6\" fill=\"#161616\"/><circle cx=\"126\" cy=\"81\" r=\"5\" fill=\"#86E3AE\"/><text x=\"136\" y=\"84\" lang=\"es\" font-size=\"7\">Supermercado</text><text x=\"136\" y=\"84\" lang=\"en\" font-size=\"7\">Groceries</text><text x=\"198\" y=\"84\" font-size=\"7\" font-weight=\"600\" text-anchor=\"end\">$126</text></g><g class=\"pop d3\"><rect x=\"116\" y=\"94\" width=\"88\" height=\"18\" rx=\"6\" fill=\"#161616\"/><circle cx=\"126\" cy=\"103\" r=\"5\" fill=\"#4FA3C9\"/><text x=\"136\" y=\"106\" lang=\"es\" font-size=\"7\">Bencina</text><text x=\"136\" y=\"106\" lang=\"en\" font-size=\"7\">Fuel</text><text x=\"198\" y=\"106\" font-size=\"7\" font-weight=\"600\" text-anchor=\"end\">$60</text></g><path d=\"M116 122h88\" stroke=\"rgba(255,255,255,.1)\"/><text x=\"116\" y=\"134\" lang=\"es\" font-size=\"6.8\" fill=\"rgba(255,255,255,.6)\">Le debes a Ana</text><text x=\"116\" y=\"134\" lang=\"en\" font-size=\"6.8\" fill=\"rgba(255,255,255,.6)\">You owe Ana</text><g class=\"pop d3\"><text x=\"204\" y=\"134\" font-size=\"9\" font-weight=\"600\" text-anchor=\"end\">$67.50</text></g><g class=\"pop d4\"><rect x=\"116\" y=\"144\" width=\"88\" height=\"20\" rx=\"10\" fill=\"#2998D9\"/><text x=\"160\" y=\"157.5\" lang=\"es\" font-size=\"8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">Pagar ahora</text><text x=\"160\" y=\"157.5\" lang=\"en\" font-size=\"8\" font-weight=\"600\" fill=\"#000\" text-anchor=\"middle\">Settle up</text></g><g class=\"pop d5\"><rect x=\"220\" y=\"56\" width=\"92\" height=\"34\" rx=\"10\" fill=\"#151515\" stroke=\"rgba(255,255,255,.2)\"/><text x=\"228\" y=\"70\" lang=\"es\" font-size=\"7\" font-weight=\"600\" fill=\"#4ade80\">Pago recibido ✓</text><text x=\"228\" y=\"70\" lang=\"en\" font-size=\"7\" font-weight=\"600\" fill=\"#4ade80\">Payment received ✓</text><text x=\"228\" y=\"82\" lang=\"es\" font-size=\"6.5\" fill=\"rgba(255,255,255,.6)\">Ana · $67.50</text><text x=\"228\" y=\"82\" lang=\"en\" font-size=\"6.5\" fill=\"rgba(255,255,255,.6)\">Ana · $67.50</text></g><g class=\"pop d2\"><rect x=\"10\" y=\"120\" width=\"90\" height=\"22\" rx=\"11\" fill=\"rgba(255,255,255,.06)\" stroke=\"rgba(255,255,255,.2)\"/><text x=\"55\" y=\"134.5\" lang=\"es\" font-size=\"7\" text-anchor=\"middle\">★ 5,0 en App Store</text><text x=\"55\" y=\"134.5\" lang=\"en\" font-size=\"7\" text-anchor=\"middle\">★ 5.0 on App Store</text></g>"};
+  // AI video: a real clip made with MAGI-2 (Higgsfield) from Pat's photo, muted and looping; the rest are drawn mockups
+  function MK(k){
+    if(k==='vid') return '<video class="mkv" src="video/ai-video.mp4?v=1" poster="video/ai-video.jpg?v=1" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>';
+    return '<svg viewBox="0 0 320 180" fill="#fff" aria-hidden="true">'+(MKS[k]||'')+'</svg>';
+  }
+  // Services page details: what is included and who it suits
+  var SD={"lp": {"inc": {"es": ["Diseño a tu medida, en español e inglés", "Rápida en el teléfono y lista para Google (SEO)", "Formulario o chatbot para captar contactos", "Publicada en tu dominio, con hosting de bajo costo"], "en": ["Custom design, in English and Spanish", "Fast on phones and ready for Google (SEO)", "A form or chatbot to capture leads", "Live on your domain, with low-cost hosting"]}, "fit": {"es": "negocios que parten, servicios profesionales, restaurantes y tiendas.", "en": "new businesses, professional services, restaurants and shops."}}, "web": {"inc": {"es": ["Entrenado con la información de tu negocio", "Responde las dudas frecuentes las 24 horas", "Captura nombre, email y lo que necesita el cliente", "Te pasa la conversación cuando hace falta una persona"], "en": ["Trained on your business information", "Answers common questions 24/7", "Captures name, email and what the customer needs", "Hands the chat to you when a person is needed"]}, "fit": {"es": "sitios con muchas consultas repetidas: clínicas, inmobiliarias, cursos y tiendas.", "en": "sites with lots of repeat questions: clinics, real estate, courses and shops."}}, "wa": {"inc": {"es": ["Responde al instante en WhatsApp", "Toma pedidos, reservas y datos del cliente", "Envía recordatorios y seguimientos", "Se conecta con tu agenda, planilla o sistema"], "en": ["Replies instantly on WhatsApp", "Takes orders, bookings and customer details", "Sends reminders and follow-ups", "Connects to your calendar, spreadsheet or system"]}, "fit": {"es": "negocios que viven en WhatsApp: restaurantes, peluquerías, talleres y delivery.", "en": "businesses that live on WhatsApp: restaurants, salons, workshops and delivery."}}, "bk": {"inc": {"es": ["Ve tu disponibilidad real en el calendario", "Agenda, confirma, reprograma y cancela", "Recordatorios automáticos para que falten menos", "Funciona en tu web y en WhatsApp"], "en": ["Sees your real availability in the calendar", "Books, confirms, reschedules and cancels", "Automatic reminders to cut no-shows", "Works on your website and on WhatsApp"]}, "fit": {"es": "consultas, clínicas, peluquerías, talleres, restaurantes y clases.", "en": "practices, clinics, salons, workshops, restaurants and classes."}}, "ag": {"inc": {"es": ["Busca y compara información en la web o en tus documentos", "Lee contratos, PDFs y correos y saca lo importante", "Actúa en tus sistemas: crea registros y envía resúmenes", "Te pide confirmación antes de los pasos importantes"], "en": ["Searches and compares information online or in your files", "Reads contracts, PDFs and emails and pulls out what matters", "Acts in your systems: creates records and sends summaries", "Asks you to confirm before the important steps"]}, "fit": {"es": "equipos que pierden horas investigando, comparando o revisando documentos.", "en": "teams that lose hours researching, comparing or reviewing documents."}}, "au": {"inc": {"es": ["Conecta correo, planillas, formularios y tus sistemas", "Reportes y facturas que se generan solos", "Seguimiento de clientes y alertas automáticas", "Menos errores de copiar y pegar"], "en": ["Connects email, spreadsheets, forms and your systems", "Reports and invoices that build themselves", "Customer follow-ups and automatic alerts", "Fewer copy-and-paste mistakes"]}, "fit": {"es": "cualquier proceso que hoy se hace a mano todas las semanas.", "en": "any process that is done by hand every week today."}}, "dat": {"inc": {"es": ["Dashboards con tus datos en vivo", "Limpieza y unión de datos de distintas fuentes", "Modelos para pronosticar y detectar problemas", "Reportes listos para tomar decisiones"], "en": ["Dashboards with your live data", "Cleaning and joining data from different sources", "Models to forecast and spot problems", "Reports ready for decisions"]}, "fit": {"es": "negocios con datos en planillas o sistemas, pero sin una vista clara.", "en": "businesses with data in spreadsheets or systems but no clear view of it."}}, "vid": {"inc": {"es": ["Avatar, voz y animación hechos con IA", "Guion pensado para tu público", "Formatos para Reels, TikTok, YouTube o cursos", "En español e inglés"], "en": ["Avatar, voiceover and motion made with AI", "A script written for your audience", "Formats for Reels, TikTok, YouTube or courses", "In English and Spanish"]}, "fit": {"es": "marcas personales, cursos, lanzamientos y redes sociales.", "en": "personal brands, courses, launches and social media."}}, "saas": {"inc": {"es": ["Del prototipo a la app publicada", "Usuarios, pagos y panel de administración", "Web, iPhone y Android", "Funciones de IA donde de verdad sumen"], "en": ["From prototype to a published app", "Accounts, payments and an admin panel", "Web, iPhone and Android", "AI features where they actually help"]}, "fit": {"es": "emprendedores con una idea y negocios que necesitan su propia herramienta.", "en": "founders with an idea and businesses that need their own tool."}}};
+  // Services page: one section per service (mockup, what it is, what is included, who it suits, a button to talk)
+  (function(){
+    var list=document.getElementById('splist'), idx=document.getElementById('spindex'); if(!list) return;
+    idx.innerHTML=SV.map(function(v){return '<a href="#svc-'+v.k+'">'+t(v.n)+'</a>';}).join('');
+    list.innerHTML=SV.map(function(v,i){
+      var d=SD[v.k]||{inc:{es:[],en:[]},fit:{es:'',en:''}};
+      var li=d.inc.es.map(function(x,j){return '<li>'+t({es:x,en:d.inc.en[j]})+'</li>';}).join('');
+      return '<article class="sp-row" id="svc-'+v.k+'"><div class="sp-mk">'+MK(v.k)+'</div><div class="sp-txt">'+
+        '<div class="sp-n">'+(i<9?'0':'')+(i+1)+'</div><h3>'+t(v.n)+'</h3><p class="sp-lead">'+t(v.a)+'</p>'+
+        '<div class="sp-sub">'+t({es:'Qué incluye',en:'What’s included'})+'</div><ul>'+li+'</ul>'+
+        '<p class="sp-fit"><b>'+t({es:'Ideal para',en:'Great for'})+'</b> '+t(d.fit)+'</p>'+
+        '<button class="btn talk" type="button" data-chat="'+v.k+'">'+t({es:'Hablemos de esto →',en:'Let’s talk about this →'})+'</button></div></article>';
+    }).join('');
+    list.addEventListener('click',function(e){ var b=e.target.closest('[data-chat]'); if(b){openChat(b.getAttribute('data-chat'));} });
+    // the real AI video on this page plays only while it is on screen
+    var pv=[].slice.call(list.querySelectorAll('video'));
+    if(pv.length&&'IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target;
+      if(en.isIntersecting){ v.muted=true; var p=v.play(); if(p&&p.catch){p.catch(function(){});} } else { v.pause(); } }); },{threshold:.25});
+      pv.forEach(function(v){io.observe(v);}); }
+  })();
+  // home: services carousel. One card at a time with a small looping animation; every 4.4 s it slides to the left.
+  // Swipe or the dots move it, hovering or focusing holds it, and a tap opens the chat on that service.
+  (function(){
+    var view=document.getElementById('svsview'), dots=document.getElementById('svsdots'); if(!view||!dots) return;
+    view.innerHTML=SV.map(function(v,i){return '<button class="sv-s'+(i?'':' on')+'" type="button" data-k="'+v.k+'"'+(i?' tabindex="-1" aria-hidden="true"':'')+'><span class="sa">'+MK(v.k)+'</span><span><b>'+t(v.n)+'</b><small>'+t(v.s)+'</small></span></button>';}).join('');
+    dots.innerHTML=SV.map(function(v,i){return '<button type="button" data-i="'+i+'" aria-label="'+t(v.n).replace(/<[^>]+>/g,' ').trim()+'"'+(i?'':' aria-current="true"')+'></button>';}).join('');
+    var sl=[].slice.call(view.children), ds=[].slice.call(dots.children), cur=0, timer=0, held=false, swiped=false, x0=null, y0=0;
+    // the real AI video plays only while its card is showing (muted, so phones allow it)
+    function vplay(){ sl.forEach(function(s){ var v=s.querySelector('video'); if(!v) return;
+      if(s.classList.contains('on')&&!document.getElementById('home').hidden){ v.muted=true; var p=v.play(); if(p&&p.catch){p.catch(function(){});} } else { v.pause(); } }); }
+    // put a card at its starting side with no animation (right by default, left when going back)
+    function place(el,left){ el.classList.add('nt'); el.classList.remove('out','from-l','on'); if(left){el.classList.add('from-l');} void el.offsetWidth; el.classList.remove('nt'); }
+    function go(n,back){
+      n=(n+sl.length)%sl.length; if(n===cur) return;
+      var a=sl[cur], b=sl[n];
+      place(b,back); if(back){b.classList.remove('from-l');}
+      b.classList.add('on');
+      a.classList.remove('on'); if(!back){a.classList.add('out');}
+      a.setAttribute('tabindex','-1'); a.setAttribute('aria-hidden','true'); b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden');
+      ds[cur].removeAttribute('aria-current'); ds[n].setAttribute('aria-current','true');
+      cur=n; vplay();
+      setTimeout(function(){ if(!a.classList.contains('on')&&a.classList.contains('out')){place(a,false);} },650);
+    }
+    function tick(){ clearTimeout(timer); if(quiet) return; timer=setTimeout(function(){ if(!held&&!home.hidden&&!document.hidden){go(cur+1,false);} tick(); },4400); }
+    view.addEventListener('mouseenter',function(){held=true;});
+    view.addEventListener('mouseleave',function(){held=false;});
+    view.addEventListener('focusin',function(){held=true;});
+    view.addEventListener('focusout',function(){held=false;});
+    view.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;swiped=false;});
+    view.addEventListener('pointerup',function(e){
+      if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ swiped=true; go(cur+(dx<0?1:-1),dx>0); tick(); }
+    });
+    view.addEventListener('pointercancel',function(){x0=null;});
+    view.addEventListener('click',function(e){ var b=e.target.closest('.sv-s'); if(!b) return; if(swiped){swiped=false;return;} location.hash='svc-'+b.getAttribute('data-k'); });
+    dots.addEventListener('click',function(e){ var d=e.target.closest('button[data-i]'); if(!d) return; var i=+d.getAttribute('data-i'); go(i,i<cur); tick(); });
+    window.addEventListener('hashchange',vplay);
+    vplay(); tick();
+  })();
+  // teaser bubble: once per visit, after the intro video is closed
+  var teased=false; try{teased=sessionStorage.getItem('pa-tease')==='1';}catch(e){}
+  function teaseLater(ms){
+    setTimeout(function(){
+      if(started||!cb.hidden) return;
+      if(!vm.hidden){teaseLater(3000);return;}
+      tease.hidden=false; try{sessionStorage.setItem('pa-tease','1');}catch(e){}
+      var hc=document.querySelector('.hero .cta');
+      if(hc&&!home.hidden){var a=tease.getBoundingClientRect(),b=hc.getBoundingClientRect();
+        if(a.top<b.bottom&&a.bottom>b.top&&a.left<b.right&&a.right>b.left){tease.hidden=true;return;}}
+      setTimeout(function(){tease.hidden=true;},14000);
+    },ms);
+  }
+  if(!teased){teaseLater(7000);}
+
+  // animated avatar on the home page: a muted loop; it stays on the still frame for visitors who prefer less motion
+  var meV=document.getElementById('me');
+  if(meV){
+    // the loop is slow and subtle, so it also plays for visitors who prefer less motion
+    {
+      meV.muted=true;
+      var tryPlay=function(){var pp=meV.play();if(pp&&pp.catch){pp.catch(function(){});}};
+      tryPlay();
+      // phones in low-power mode block autoplay: start it on the first touch or scroll instead
+      var kick=function(){ if(meV.paused){tryPlay();} ['touchstart','click','scroll'].forEach(function(ev){window.removeEventListener(ev,kick);}); };
+      ['touchstart','click','scroll'].forEach(function(ev){window.addEventListener(ev,kick,{passive:true});});
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden&&meV.paused){tryPlay();} });
+    }
+  }
+
+  // views
+  var home=document.getElementById('home'), built=document.getElementById('built'), svcs=document.getElementById('svcs');
+  function route(){
+    var h=(location.hash||'').slice(1);
+    var showSvc=(h==='services'||h.indexOf('svc-')===0);
+    var showBuilt=!showSvc&&(h==='built'||h==='about'||h.indexOf('app-')===0);
+    var view=showSvc?'services':(!showBuilt?'home':(h==='about'?'about':'built'));
+    document.querySelectorAll('.nav a.tab').forEach(function(a){ if(a.dataset.v===view){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');} });
+    home.hidden=showBuilt||showSvc; built.hidden=!showBuilt; svcs.hidden=!showSvc;
+    if(showSvc){
+      var st=h.indexOf('svc-')===0?document.getElementById(h):null;
+      if(st){requestAnimationFrame(function(){st.scrollIntoView({block:'start'});});}else{window.scrollTo(0,0);}
+    } else if(showBuilt){
+      cards.forEach(function(c){c.hidden=false;});
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false');});
+      var target=(h==='about'||h.indexOf('app-')===0)?document.getElementById(h):null;
+      if(target){requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});}
+      else{window.scrollTo(0,0);}
+    } else { window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  // chat button sits just above the home footer line, so it never covers the LinkedIn link
+  var belt=document.querySelector('.home-foot');
+  function fabUp(){
+    var up=0;
+    if(!home.hidden&&belt){ up=Math.max(0,Math.round(window.innerHeight-belt.getBoundingClientRect().top)+4); }
+    root.style.setProperty('--fab-up',up+'px');
+    root.setAttribute('data-home',home.hidden?'0':'1');
+    // short phones: if the chat button would sit on top of the home buttons, hide it there ("Let’s talk" opens the same chat)
+    var row=document.querySelector('#home .hero .cta'), clash=false;
+    if(!home.hidden&&row&&fab){ var a=row.getBoundingClientRect(), b=fab.getBoundingClientRect(); clash=!(b.left>a.right||b.right<a.left||b.top>a.bottom||b.bottom<a.top); }
+    root.classList.toggle('fab-tuck',clash);
+  }
+  fabUp();
+  window.addEventListener('resize',fabUp);
+  window.addEventListener('hashchange',fabUp);
+
+  var seen=false; try{seen=sessionStorage.getItem('pa-intro')==='1';}catch(e){}
+  if(!seen&&!home.hidden){
+    try{sessionStorage.setItem('pa-intro','1');}catch(e){}
+    setTimeout(function(){ /* BearStack: sin video de presentación */ },1200);
+  }
+})();
+</script>
+
+</body>
+</html>
