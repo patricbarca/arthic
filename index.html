@@ -625,6 +625,34 @@ h1{font-weight:600;letter-spacing:-.04em}
 @media (max-width:560px){.ar-h{font-size:clamp(30px,9.4vw,40px)}.ar-hero{gap:8px;margin-bottom:6px}}
 #built .page-head,#built #list,#built #svc-sum{display:none!important}
 #built .about{border-top:0}
+/* Arthic: "Nosotros" con titular grande, tarjetas de vidrio, el nombre con el logo y un cierre con CTA */
+#built .ar-about{display:flex;flex-direction:column;gap:clamp(14px,2.2vh,28px);padding-block:clamp(12px,2.6vh,40px) 8px}
+.ab-head{max-width:880px}
+.ab-head h2{font:600 clamp(36px,5.4vw,68px)/1.02 var(--f-display);letter-spacing:-.045em;margin:10px 0 14px;text-wrap:balance}
+.ab-head h2 em{font-style:normal;background:linear-gradient(90deg,#0B0B0C,#7A7C82);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-lead{margin:0;color:var(--muted);font-size:clamp(16px,1.45vw,19px);line-height:1.5;max-width:60ch}
+.ab-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ab-card,.ab-name,.ab-end{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);border-radius:20px}
+.ab-card{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto 1fr;column-gap:12px;padding:18px}
+.ab-card .ic{grid-row:1;width:40px;height:40px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.ab-card .ic svg{width:20px;height:20px}
+.ab-card .num{grid-row:1;align-self:center;justify-self:end;font:400 12px var(--f-mono);color:var(--muted)}
+.ab-card b{grid-column:1/-1;display:block;font:600 18px/1.2 var(--f-display);letter-spacing:-.02em;margin:16px 0 6px}
+.ab-card p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.ab-row{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.ab-name{display:flex;align-items:center;gap:22px;padding:22px 26px}
+.ab-name img{flex:none;width:clamp(64px,7vw,96px);height:auto}
+.ab-name p{margin:6px 0 0;font-size:15.5px;line-height:1.55;max-width:56ch}
+.ab-end{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--ink);border-color:var(--ink);color:#fff}
+.ab-q{margin:0;font:600 clamp(20px,1.9vw,25px)/1.15 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
+.ab-s{margin:0 0 10px;color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.5}
+.ab-end .btn.primary{background:#fff;color:var(--ink);box-shadow:none}
+.ab-end .btn:not(.primary){background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:1000px){.ab-grid{grid-template-columns:1fr 1fr}.ab-row{grid-template-columns:1fr}}
+@media (max-width:560px){#built .ar-about{gap:14px;padding-top:8px}.ab-head h2{font-size:clamp(32px,9.6vw,40px);margin:6px 0 10px}.ab-lead{font-size:15.5px}
+  .ab-grid{grid-template-columns:1fr;gap:10px}.ab-card{padding:14px 16px;grid-template-columns:36px 1fr;grid-template-rows:auto auto}
+  .ab-card .ic{width:36px;height:36px;grid-row:1/3}.ab-card .num{display:none}.ab-card b{grid-column:2;margin:0 0 3px;font-size:16.5px}.ab-card p{grid-column:2;font-size:14px}
+  .ab-name{padding:16px;gap:14px;align-items:flex-start}.ab-name p{font-size:14.5px}.ab-end{padding:18px 16px}.ab-end .cta{gap:8px}}
 </style>
 
 </head>
@@ -759,23 +787,28 @@ h1{font-weight:600;letter-spacing:-.04em}
       <div class="svc-grid" id="svcgrid"></div>
     </section>
 
-    <section class="about" id="about" aria-label="Nosotros / About us">
-      <div>
+    <section class="about ar-about" id="nosotros" aria-label="Nosotros / About us">
+      <header class="ab-head">
         <div class="eyebrow"><span lang="es">Nosotros</span><span lang="en">About us</span></div>
-        <h2><span lang="es">IA a la medida de tu negocio</span><span lang="en">AI built around your business</span></h2>
-        <dl class="facts">
-          <div><dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd>Brisbane, Australia</dd></div>
-          <div><dt><span lang="es">Servicios</span><span lang="en">Services</span></dt><dd><span lang="es">Landing pages, chatbots, agentes de reservas, automatización y apps a medida</span><span lang="en">Landing pages, chatbots, booking agents, automation and custom apps</span></dd></div>
-          <div><dt><span lang="es">Para quién</span><span lang="en">Who for</span></dt><dd><span lang="es">Negocios pequeños y medianos: cafés, clínicas, peluquerías, tiendas y servicios</span><span lang="en">Small and medium businesses: cafés, clinics, salons, shops and services</span></dd></div>
-          <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div>
-        </dl>
-      </div>
-      <div>
-        <p lang="es">Arthic AI construye la IA que hace que un negocio atienda, venda y se organice solo: sitios web, chatbots, agentes que agendan citas y apps a medida, en español e inglés.</p>
-        <p lang="es">Empezamos por un problema concreto de tu negocio, entregamos algo funcionando rápido y lo vamos ajustando con lo que dicen tus clientes. El nombre viene de <i>arth</i>, “oso” en galés: fuerza para el trabajo pesado y cuidado con cada cliente.</p>
-        <p lang="en">Arthic AI builds the AI that lets a business answer, sell and stay organised on its own: websites, chatbots, booking agents and custom apps, in English and Spanish.</p>
-        <p lang="en">We start from one real problem in your business, ship something that works quickly and keep refining it with what your customers tell us. The name comes from <i>arth</i>, Welsh for “bear”: strength for the heavy lifting and care for every customer.</p>
-        <div class="cta"><button class="btn primary" type="button" data-talk>Let’s talk</button></div>
+        <h2><span lang="es">IA a la medida de <em>tu negocio</em></span><span lang="en">AI built around <em>your business</em></span></h2>
+        <p class="ab-lead"><span lang="es">Arthic AI construye la IA que hace que un negocio atienda, venda y se organice solo: sitios web, chatbots, agentes que agendan citas y apps a medida, en español e inglés.</span><span lang="en">Arthic AI builds the AI that lets a business answer, sell and stay organised on its own: websites, chatbots, booking agents and custom apps, in English and Spanish.</span></p>
+      </header>
+      <ul class="ab-grid">
+          <li class="ab-card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span><span class="num">01</span><b><span lang="es">Qué hacemos</span><span lang="en">What we do</span></b><p><span lang="es">Landing pages, chatbots web y WhatsApp, agentes de reservas, automatización, datos y apps a medida.</span><span lang="en">Landing pages, website and WhatsApp chatbots, booking agents, automation, data and custom apps.</span></p></li>
+          <li class="ab-card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-9l8-6 8 6v9"/><path d="M9 20v-6h6v6"/></svg></span><span class="num">02</span><b><span lang="es">Para quién</span><span lang="en">Who for</span></b><p><span lang="es">Negocios pequeños y medianos: cafés, clínicas, peluquerías, tiendas y servicios.</span><span lang="en">Small and medium businesses: cafés, clinics, salons, shops and services.</span></p></li>
+          <li class="ab-card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><span class="num">03</span><b><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></b><p><span lang="es">Empezamos por un problema concreto, entregamos algo funcionando rápido y lo ajustamos con lo que dicen tus clientes.</span><span lang="en">We start from one real problem, ship something that works quickly and refine it with what your customers say.</span></p></li>
+          <li class="ab-card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="num">04</span><b><span lang="es">Base e idiomas</span><span lang="en">Base and languages</span></b><p><span lang="es">Brisbane, Australia. Te atendemos en español o en inglés.</span><span lang="en">Brisbane, Australia. We work with you in English or Spanish.</span></p></li>
+      </ul>
+      <div class="ab-row">
+        <div class="ab-name"><img src="img/arthic.svg" alt="" width="96" height="96" loading="lazy">
+          <div><div class="eyebrow"><span lang="es">El nombre</span><span lang="en">The name</span></div>
+          <p><span lang="es"><i>Arth</i> es “oso” en galés: fuerza para el trabajo pesado y cuidado con cada cliente. Por eso el logo son tres piedras en forma de zarpazo.</span><span lang="en"><i>Arth</i> is Welsh for “bear”: strength for the heavy lifting and care for every customer. That is why the logo is three stones shaped like a claw mark.</span></p></div>
+        </div>
+        <div class="ab-end">
+          <p class="ab-q"><span lang="es">¿Qué tarea repite tu negocio todos los días?</span><span lang="en">What does your business repeat every day?</span></p>
+          <p class="ab-s"><span lang="es">Cuéntanos y te decimos qué se puede automatizar, cuánto cuesta y en cuánto tiempo.</span><span lang="en">Tell us and we will say what can be automated, what it costs and how long it takes.</span></p>
+          <div class="cta"><button class="btn primary" type="button" data-talk>Let’s talk</button><a class="btn" href="#services"><span lang="es">Ver servicios</span><span lang="en">See services</span></a></div>
+        </div>
       </div>
     </section>
 
@@ -1413,7 +1446,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     } else if(showBuilt){
       cards.forEach(function(c){c.hidden=false;});
       document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false');});
-      var target=(h==='about'||h.indexOf('app-')===0)?document.getElementById(h):null;
+      var target=(h.indexOf('app-')===0)?document.getElementById(h):null;
       if(target){requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});}
       else{window.scrollTo(0,0);}
     } else { window.scrollTo(0,0); }
