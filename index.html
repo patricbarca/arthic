@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BearStack AI · AI for businesses, Brisbane · IA para negocios</title>
-<meta name="description" content="BearStack AI builds AI for businesses in Brisbane, Australia: landing pages, website and WhatsApp chatbots, AI agents that book appointments, automation, dashboards and custom apps. Landing pages, chatbots y agentes de reservas con IA.">
+<title>Arthic AI · AI for businesses, Brisbane · IA para negocios</title>
+<meta name="description" content="Arthic AI builds AI for businesses in Brisbane, Australia: landing pages, website and WhatsApp chatbots, AI agents that book appointments, automation, dashboards and custom apps. Landing pages, chatbots y agentes de reservas con IA.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BearStack AI">
-<meta property="og:title" content="BearStack AI · AI chatbots, booking agents &amp; apps · Brisbane">
+<meta property="og:site_name" content="Arthic AI">
+<meta property="og:title" content="Arthic AI · AI chatbots, booking agents &amp; apps · Brisbane">
 <meta property="og:description" content="Landing pages, chatbots, booking agents and custom apps for businesses. Landing pages, chatbots, agentes que agendan citas y apps a medida.">
-<meta property="og:image" content="img/bearstack.svg">
+<meta property="og:image" content="img/arthic.svg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="img/bearstack.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/bearstack.svg">
+<link rel="icon" href="img/arthic.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/arthic.svg">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -610,12 +610,21 @@ h1{font-weight:600;letter-spacing:-.04em}
 .cb-q button.go,.cb-f button{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cb-q button{border-color:rgba(11,11,12,.25)}
 .home-foot,.home-foot a{color:var(--muted)}
-/* BearStack AI: logo + nombre en la barra */
+/* Arthic AI: logo + nombre en la barra */
 .bs-mark{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);letter-spacing:-.01em}
-.bs-mark img{border-radius:50%;box-shadow:0 0 0 1px rgba(11,11,12,.1)}
+.bs-mark img{display:block}
 .bs-mark b{font-weight:600;color:var(--muted)}
 @media (max-width:560px){.bs-mark span{display:none}}
 .stage .me{object-fit:contain;padding:0}
+/* Arthic: titular en vez de la rueda de apps; la página "Nosotros" solo muestra el estudio (sin apps) */
+.ar-hero{align-items:flex-start;text-align:left;gap:14px}
+.ar-h{font:600 clamp(36px,min(5.6vw,8vh),72px)/1.02 var(--f-display);letter-spacing:-.045em;margin:0;text-wrap:balance}
+.ar-h em{font-style:normal;background:linear-gradient(90deg,#0B0B0C,#7A7C82);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-sub{margin:0;color:var(--muted);font-size:clamp(15px,1.5vw,19px);line-height:1.45;max-width:34ch}
+@media (max-width:900px){.ar-hero{align-items:center;text-align:center}.ar-sub{margin-inline:auto}}
+@media (max-width:560px){.ar-h{font-size:clamp(30px,9.4vw,40px)}.ar-hero{gap:8px;margin-bottom:6px}}
+#built .page-head,#built #list,#built #svc-sum{display:none!important}
+#built .about{border-top:0}
 </style>
 
 </head>
@@ -624,12 +633,11 @@ h1{font-weight:600;letter-spacing:-.04em}
 <div id="home">
   <div class="wrap">
     <header class="top">
-      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <a class="mark bs-mark" href="#"><img src="img/arthic.svg" alt="" width="26" height="26"><span>Arthic <b>AI</b></span></a>
       <div class="nav">
         <a class="tab" href="#" data-v="home" aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a>
         <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
-        <a class="tab" href="#built" data-v="built"><span lang="es">Productos</span><span lang="en">Products</span></a>
-        <a class="tab tab-svc" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <a class="tab" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
         <div class="langs" role="group" aria-label="Idioma / Language">
           <button id="lang-es-1" type="button" data-set="es">ES</button>
           <button id="lang-en-1" type="button" data-set="en">EN</button>
@@ -641,24 +649,21 @@ h1{font-weight:600;letter-spacing:-.04em}
   <main class="home-main">
     <div class="wrap">
       <div class="hero">
-        <div class="stage-col">
-          <div class="stage" id="stage">
-            <img class="me" src="img/bearstack.svg" alt="BearStack AI" width="188" height="188">
-            <div class="orbit" id="orbit"></div>
-          </div>
-          <p class="spot" id="spot" aria-live="polite"></p>
+        <div class="stage-col ar-hero">
+          <p class="ar-h"><span lang="es">Tu negocio, <em>atendiendo solo</em> 24/7.</span><span lang="en">Your business, <em>answering on its own</em> 24/7.</span></p>
+          <p class="ar-sub"><span lang="es">Landing pages, chatbots y agentes de reservas con IA para negocios en Brisbane, en español e inglés.</span><span lang="en">Landing pages, chatbots and AI booking agents for businesses in Brisbane, in English and Spanish.</span></p>
+          <div hidden><div class="stage" id="stage"><div class="orbit" id="orbit"></div></div><p class="spot" id="spot"></p></div>
         </div>
         <div class="intro">
           <button class="btn play top" type="button" id="play" hidden><span aria-hidden="true">▶</span> <span lang="es">Presentación</span><span lang="en">Watch intro</span></button>
-          <h1 class="vh">BearStack AI<span class="vh"><span lang="es"> · automatización con IA, chatbots y apps en Brisbane, Australia</span><span lang="en"> · AI automation, chatbots and apps in Brisbane, Australia</span></span></h1>
-          <p class="who"><b>BearStack AI</b> · <span lang="es">IA para negocios en Brisbane</span><span lang="en">AI for businesses in Brisbane</span></p>
+          <h1 class="vh">Arthic AI<span class="vh"><span lang="es"> · automatización con IA, chatbots y apps en Brisbane, Australia</span><span lang="en"> · AI automation, chatbots and apps in Brisbane, Australia</span></span></h1>
           <div class="svs" id="svs" role="region" aria-roledescription="carousel" aria-label="Servicios / Services">
             <div class="svs-view" id="svsview"></div>
             <div class="svs-dots" id="svsdots"></div>
           </div>
           <div class="cta">
             <a class="btn" href="#services"><span lang="es">Servicios</span><span lang="en">Services</span> →</a>
-            <a class="btn" href="#built"><span lang="es">Productos</span><span lang="en">Products</span></a>
+            <a class="btn" href="#about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
             <button class="btn talk" type="button" data-talk>Let’s talk</button>
           </div>
         </div>
@@ -666,7 +671,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     </div>
   </main>
   <footer class="home-foot">
-    <span>© 2026 BearStack AI</span>
+    <span>© 2026 Arthic AI</span>
   </footer>
 
 </div>
@@ -675,12 +680,11 @@ h1{font-weight:600;letter-spacing:-.04em}
 <div id="svcs" hidden>
   <div class="wrap">
     <header class="top">
-      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <a class="mark bs-mark" href="#"><img src="img/arthic.svg" alt="" width="26" height="26"><span>Arthic <b>AI</b></span></a>
       <div class="nav">
         <a class="tab" href="#" data-v="home"><span lang="es">Inicio</span><span lang="en">Home</span></a>
         <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
-        <a class="tab" href="#built" data-v="built"><span lang="es">Productos</span><span lang="en">Products</span></a>
-        <a class="tab tab-svc" href="#services" data-v="services" aria-current="page"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <a class="tab" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
         <div class="langs" role="group" aria-label="Idioma / Language">
           <button id="lang-es-3" type="button" data-set="es">ES</button>
           <button id="lang-en-3" type="button" data-set="en">EN</button>
@@ -706,11 +710,11 @@ h1{font-weight:600;letter-spacing:-.04em}
     <section class="sp-end">
       <h3><span lang="es">¿Tienes un caso en mente?</span><span lang="en">Got a case in mind?</span></h3>
       <p><span lang="es">Cuéntamelo y te digo cómo lo resolvería.</span><span lang="en">Tell me about it and I’ll tell you how I’d solve it.</span></p>
-      <div class="cta"><button class="btn talk" type="button" data-talk>Let’s talk</button><a class="btn" href="#built"><span lang="es">Productos</span><span lang="en">Products</span></a></div>
+      <div class="cta"><button class="btn talk" type="button" data-talk>Let’s talk</button><a class="btn" href="#about"><span lang="es">Nosotros</span><span lang="en">About us</span></a></div>
     </section>
 
     <footer>
-      <span>© 2026 BearStack AI</span>
+      <span>© 2026 Arthic AI</span>
     </footer>
   </div>
 </div>
@@ -719,12 +723,11 @@ h1{font-weight:600;letter-spacing:-.04em}
 <div id="built" hidden>
   <div class="wrap">
     <header class="top">
-      <a class="mark bs-mark" href="#"><img src="img/bearstack.svg" alt="" width="26" height="26"><span>BearStack <b>AI</b></span></a>
+      <a class="mark bs-mark" href="#"><img src="img/arthic.svg" alt="" width="26" height="26"><span>Arthic <b>AI</b></span></a>
       <div class="nav">
         <a class="tab" href="#" data-v="home"><span lang="es">Inicio</span><span lang="en">Home</span></a>
         <a class="tab" href="#about" data-v="about"><span lang="es">Nosotros</span><span lang="en">About us</span></a>
-        <a class="tab" href="#built" data-v="built" aria-current="page"><span lang="es">Productos</span><span lang="en">Products</span></a>
-        <a class="tab tab-svc" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+        <a class="tab" href="#services" data-v="services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
         <div class="langs" role="group" aria-label="Idioma / Language">
           <button id="lang-es-2" type="button" data-set="es">ES</button>
           <button id="lang-en-2" type="button" data-set="en">EN</button>
@@ -768,16 +771,16 @@ h1{font-weight:600;letter-spacing:-.04em}
         </dl>
       </div>
       <div>
-        <p lang="es">BearStack AI construye la IA que hace que un negocio atienda, venda y se organice solo: sitios web, chatbots, agentes que agendan citas y apps a medida, en español e inglés.</p>
+        <p lang="es">Arthic AI construye la IA que hace que un negocio atienda, venda y se organice solo: sitios web, chatbots, agentes que agendan citas y apps a medida, en español e inglés.</p>
         <p lang="es">Venimos de los datos y la ingeniería: analizamos plantas solares de gran escala con datos en vivo y machine learning, y hemos lanzado 9 productos propios, desde bots hasta apps en la App Store.</p>
-        <p lang="en">BearStack AI builds the AI that lets a business answer, sell and stay organised on its own: websites, chatbots, booking agents and custom apps, in English and Spanish.</p>
+        <p lang="en">Arthic AI builds the AI that lets a business answer, sell and stay organised on its own: websites, chatbots, booking agents and custom apps, in English and Spanish.</p>
         <p lang="en">We come from data and engineering: we analyse utility-scale solar plants with live data and machine learning, and we have launched 9 products of our own, from bots to App Store apps.</p>
         <div class="cta"><button class="btn primary" type="button" data-talk>Let’s talk</button></div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 BearStack AI</span>
+      <span>© 2026 Arthic AI</span>
     </footer>
   </div>
 </div>
@@ -795,8 +798,8 @@ h1{font-weight:600;letter-spacing:-.04em}
 <button class="cb-fab" type="button" id="cbfab" aria-controls="cb" aria-expanded="false" aria-label="Abrir chat / Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></button>
 <div class="cb" id="cb" hidden role="dialog" aria-label="Chat">
   <div class="cb-h">
-    <img src="img/bearstack.svg" alt="" width="38" height="38" loading="lazy">
-    <div><b><span lang="es">Asistente de BearStack</span><span lang="en">BearStack assistant</span></b><small><span lang="es">En línea</span><span lang="en">Online</span></small></div>
+    <img src="img/arthic.svg" alt="" width="38" height="38" loading="lazy">
+    <div><b><span lang="es">Asistente de Arthic</span><span lang="en">Arthic assistant</span></b><small><span lang="es">En línea</span><span lang="en">Online</span></small></div>
     <button class="x" type="button" id="cbx" aria-label="Cerrar chat / Close chat">✕</button>
   </div>
   <div class="cb-b" id="cbb" aria-live="polite"></div>
@@ -994,7 +997,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     {k:'bk',kw:/cita|agend|reserva|\bbook|appointment|calendar|calendario|turno|schedul/,
      n:{es:'Agente de citas y reservas',en:'Booking & appointment agent'},
      s:{es:'Agenda, confirma y reprograma por ti, 24/7.',en:'Books, confirms and reschedules for you, 24/7.'},
-     a:{es:'Un agente de IA que agenda citas y reservas por tu web o WhatsApp: revisa tu disponibilidad, confirma, manda recordatorios y reprograma o cancela cuando el cliente lo pide. HeyMesa, una app de BearStack, ya busca y reserva mesas en restaurantes.',en:'An AI agent that books appointments and reservations through your website or WhatsApp: it checks your availability, confirms, sends reminders, and reschedules or cancels when the customer asks. HeyMesa, one of BearStack’s apps, already finds and books restaurant tables.'}},
+     a:{es:'Un agente de IA que agenda citas y reservas por tu web o WhatsApp: revisa tu disponibilidad, confirma, manda recordatorios y reprograma o cancela cuando el cliente lo pide. HeyMesa, una app de Arthic, ya busca y reserva mesas en restaurantes.',en:'An AI agent that books appointments and reservations through your website or WhatsApp: it checks your availability, confirms, sends reminders, and reschedules or cancels when the customer asks. HeyMesa, one of Arthic’s apps, already finds and books restaurant tables.'}},
     {k:'ag',kw:/agent/,
      n:{es:'Agentes de IA',en:'AI agents'},
      s:{es:'Hacen tareas completas: buscar, comparar, leer documentos.',en:'Do whole tasks: search, compare, read documents.'},
@@ -1019,12 +1022,12 @@ h1{font-weight:600;letter-spacing:-.04em}
   // order used when matching typed text (more specific words first)
   var MATCH=['wa','bk','ag','vid','dat','web','lp','au','saas'];
   var CB={
-    hi:{es:'¡Hola! 👋 Soy el asistente de BearStack AI.',en:'Hi! 👋 I’m the BearStack AI assistant.'},
-    intro:{es:'En BearStack AI creamos landing pages, chatbots, agentes que agendan citas y apps a la medida de cada negocio. Cuéntame qué necesitas o elige un tema:',en:'BearStack AI builds landing pages, chatbots, booking agents and apps around each business. Tell me what you need or pick a topic:'},
+    hi:{es:'¡Hola! 👋 Soy el asistente de Arthic AI.',en:'Hi! 👋 I’m the Arthic AI assistant.'},
+    intro:{es:'En Arthic AI creamos landing pages, chatbots, agentes que agendan citas y apps a la medida de cada negocio. Cuéntame qué necesitas o elige un tema:',en:'Arthic AI builds landing pages, chatbots, booking agents and apps around each business. Tell me what you need or pick a topic:'},
     price:{es:'Depende del alcance: cada proyecto se cotiza a la medida.',en:'It depends on the scope: every project is quoted to fit.'},
     time:{es:'Depende del alcance. Te damos un plazo junto con la propuesta.',en:'It depends on the scope. We give you a timeline along with the proposal.'},
     ask4:{es:'Para que te prepare una propuesta, ¿me cuentas qué necesitas?',en:'So he can put a proposal together, can you tell me what you need?'},
-    who:{es:'BearStack AI es un estudio de IA en Brisbane fundado por Patricio Abarca, ingeniero industrial con un Máster en IA en curso. Hemos lanzado 9 productos propios, desde bots hasta apps en la App Store.',en:'BearStack AI is an AI studio in Brisbane founded by Patricio Abarca, an industrial engineer studying a Master of AI. We have launched 9 products of our own, from bots to App Store apps.'},
+    who:{es:'Arthic AI es un estudio de IA en Brisbane fundado por Patricio Abarca, ingeniero industrial con un Máster en IA en curso. Hemos lanzado 9 productos propios, desde bots hasta apps en la App Store.',en:'Arthic AI is an AI studio in Brisbane founded by Patricio Abarca, an industrial engineer studying a Master of AI. We have launched 9 products of our own, from bots to App Store apps.'},
     hello:{es:'¡Hola! 😊 ¿En qué te puedo ayudar? Cuéntame qué necesitas o elige un tema.',en:'Hi! 😊 How can I help? Tell me what you need or pick a topic.'},
     thanks:{es:'¡De nada! ¿Te ayudo con algo más?',en:'You’re welcome! Anything else I can help with?'},
     unsure:{es:'Quiero entenderte bien. ¿Me cuentas un poco más de lo que necesitas? También puedes elegir un tema.',en:'I want to get this right. Could you tell me a bit more about what you need? You can also pick a topic.'},
@@ -1257,7 +1260,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     var dots=add('cb-dots','<i></i><i></i><i></i>');
     var seen=Object.keys(asked).filter(function(k){return k!=='__';}).map(function(k){var v=byK(k);return v?v.n.en:k;}).join(', ');
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:W3F_KEY,subject:'Let’s talk (chat): '+d.name+' ('+d.topic+')',from_name:'BearStack AI',
+      body:JSON.stringify({access_key:W3F_KEY,subject:'Let’s talk (chat): '+d.name+' ('+d.topic+')',from_name:'Arthic AI',
         name:d.name,email:d.email,replyto:d.email,topic:d.topic,message:d.msg,looked_at:seen||'-',language:root.getAttribute('data-lang'),botcheck:''})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.success){throw new Error(j.message||r.status);}});})
     .then(function(){
@@ -1437,7 +1440,7 @@ h1{font-weight:600;letter-spacing:-.04em}
   var seen=false; try{seen=sessionStorage.getItem('pa-intro')==='1';}catch(e){}
   if(!seen&&!home.hidden){
     try{sessionStorage.setItem('pa-intro','1');}catch(e){}
-    setTimeout(function(){ /* BearStack: sin video de presentación */ },1200);
+    setTimeout(function(){ /* Arthic: sin video de presentación */ },1200);
   }
 })();
 </script>
