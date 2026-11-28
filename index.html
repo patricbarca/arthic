@@ -847,7 +847,7 @@ h1{font-weight:600;letter-spacing:-.04em}
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Presentación / Intro">
   <div class="vbox">
     <button class="vclose" type="button" id="vclose"><span lang="es">Cerrar ✕</span><span lang="en">Close ✕</span></button>
-    <video id="vid" controls playsinline preload="none" poster="video/arthic-intro-poster.jpg?v=1"></video>
+    <video id="vid" controls playsinline preload="none" poster="video/arthic-intro-poster.jpg?v=2"></video>
     <button class="vunmute" type="button" id="vunmute" hidden><span aria-hidden="true">🔊</span> <span lang="es">Activar sonido</span><span lang="en">Tap for sound</span></button>
   </div>
 </div>
@@ -1005,7 +1005,7 @@ h1{font-weight:600;letter-spacing:-.04em}
   var unm=document.getElementById('vunmute');
   function openVideo(e){
     var auto=e===true;
-    var src='video/arthic-intro-en.mp4?v=1';
+    var src='video/arthic-intro-en.mp4?v=2';
     if(vid.getAttribute('src')!==src){vid.setAttribute('src',src);}
     vid.muted=auto; unm.hidden=!auto;
     vm.hidden=false; document.getElementById('vclose').focus();
