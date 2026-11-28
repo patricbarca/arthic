@@ -707,7 +707,7 @@ h1{font-weight:600;letter-spacing:-.04em}
           <div hidden><div class="stage" id="stage"><div class="orbit" id="orbit"></div></div><p class="spot" id="spot"></p></div>
         </div>
         <div class="intro">
-          <button class="btn play top" type="button" id="play" hidden><span aria-hidden="true">▶</span> <span lang="es">Presentación</span><span lang="en">Watch intro</span></button>
+          <button class="btn play top" type="button" id="play"><span aria-hidden="true">▶</span> <span lang="es">Presentación</span><span lang="en">Watch intro</span></button>
           <p class="vh">Arthic AI<span class="vh"><span lang="es"> · automatización con IA, chatbots y apps para negocios</span><span lang="en"> · AI automation, chatbots and apps for businesses</span></span></p>
           <div class="svs" id="svs" role="region" aria-roledescription="carousel" aria-label="Servicios / Services">
             <div class="svs-view" id="svsview"></div>
@@ -847,7 +847,7 @@ h1{font-weight:600;letter-spacing:-.04em}
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Presentación / Intro">
   <div class="vbox">
     <button class="vclose" type="button" id="vclose"><span lang="es">Cerrar ✕</span><span lang="en">Close ✕</span></button>
-    <video id="vid" controls playsinline preload="none"></video>
+    <video id="vid" controls playsinline preload="none" poster="video/arthic-intro-poster.jpg?v=1"></video>
     <button class="vunmute" type="button" id="vunmute" hidden><span aria-hidden="true">🔊</span> <span lang="es">Activar sonido</span><span lang="en">Tap for sound</span></button>
   </div>
 </div>
@@ -1005,7 +1005,7 @@ h1{font-weight:600;letter-spacing:-.04em}
   var unm=document.getElementById('vunmute');
   function openVideo(e){
     var auto=e===true;
-    var src='video/presentation-en.mp4?v=4';
+    var src='video/arthic-intro-en.mp4?v=1';
     if(vid.getAttribute('src')!==src){vid.setAttribute('src',src);}
     vid.muted=auto; unm.hidden=!auto;
     vm.hidden=false; document.getElementById('vclose').focus();
