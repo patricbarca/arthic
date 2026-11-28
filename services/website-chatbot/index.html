@@ -67,10 +67,15 @@ section{margin-top:44px}
 .end .cta{justify-content:center}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-block:22px 36px;font:400 13px var(--mono);color:var(--muted)}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.faq-hero{padding-block:22px 4px}.faq-hero .lead{margin-bottom:18px}
+.fg{margin-top:34px;scroll-margin-top:16px}.fg-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fg-h a{font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap}.fg-h a:hover{color:var(--ink)}
+.card.faq{padding-block:6px}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.mark span{display:none}.mark img{width:34px;height:34px}.nav a{padding:8px 9px;font-size:14px}.langs{margin-left:2px}
+@media (max-width:560px){.mark span{display:none}.mark img{width:34px;height:34px}.nav{gap:0}.nav a{padding:7px 6px;font-size:13.5px}.langs{margin-left:4px}.langs button{padding:6px 8px}
 .hero{grid-template-columns:1fr;gap:12px;padding-top:12px}.ic{width:52px;height:52px;border-radius:15px}.ic svg{width:26px;height:26px}
-h1{font-size:clamp(31px,9vw,40px)}.card{padding:18px}.steps{grid-template-columns:1fr}section{margin-top:34px}.end{padding:28px 18px}}</style>
+h1{font-size:clamp(31px,9vw,40px)}.card{padding:18px}.steps{grid-template-columns:1fr}section{margin-top:34px}.end{padding:28px 18px}}
+@media (max-width:370px){.nav a{padding:7px 5px;font-size:13px}.langs button{padding:5px 7px}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://arthic.site/services/website-chatbot/#service","name":"Website chatbot","alternateName":"Chatbot para tu web","description":"An assistant like this one on your site, loaded with your business information: it answers questions, captures leads and books meetings, at any hour.","url":"https://arthic.site/services/website-chatbot/","serviceType":"Website chatbot","provider":{"@type":"Organization","@id":"https://arthic.site/#org","name":"Arthic AI","url":"https://arthic.site/"},"areaServed":{"@type":"Country","name":"Australia"},"availableLanguage":["en","es"]},{"@type":"FAQPage","@id":"https://arthic.site/services/website-chatbot/#faq","mainEntity":[{"@type":"Question","name":"Where do the answers come from?","acceptedAnswer":{"@type":"Answer","text":"From your business information: services, opening hours, prices and FAQs. If it does not know something, it takes the customer’s details so you can follow up."}},{"@type":"Question","name":"Does it work with my current website?","acceptedAnswer":{"@type":"Answer","text":"Usually yes: it is added with a small snippet to most websites, such as WordPress, Wix, Shopify or a hand-built site."}},{"@type":"Question","name":"Can it book meetings?","acceptedAnswer":{"@type":"Answer","text":"Yes. Besides answering questions, it can capture leads and book meetings at any hour."}},{"@type":"Question","name":"Do you work in English and Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes. We work with you in English or Spanish, and what we build can work in both languages."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on the scope: every project is quoted to fit. You get the price and the timeline with the proposal, before any work starts."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arthic AI","item":"https://arthic.site/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://arthic.site/#services"},{"@type":"ListItem","position":3,"name":"Website chatbot","item":"https://arthic.site/services/website-chatbot/"}]}]}</script>
 </head>
 <body>
@@ -78,7 +83,7 @@ h1{font-size:clamp(31px,9vw,40px)}.card{padding:18px}.steps{grid-template-column
   <header class="top">
     <a class="mark" href="/"><img src="/img/arthic.svg" alt="" width="40" height="40"><span>Arthic <b>AI</b></span></a>
     <nav class="nav" aria-label="Menú / Menu">
-      <a href="/"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="/#about"><span lang="es">Nosotros</span><span lang="en">About us</span></a><a class="on" href="/#services"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+      <a href="/"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="/#about"><span lang="es">Nosotros</span><span lang="en">About us</span></a><a class="on" href="/#services"><span lang="es">Servicios</span><span lang="en">Services</span></a><a href="/faq/">FAQ</a>
       <div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-set="es" aria-pressed="false">ES</button><button type="button" data-set="en" aria-pressed="true">EN</button></div>
     </nav>
   </header>
