@@ -26,7 +26,7 @@
 <link rel="icon" href="img/arthic.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arthic.site/#org","name":"Arthic AI","url":"https://arthic.site/","logo":"https://arthic.site/img/arthic-512.png","image":"https://arthic.site/img/og-image.png","description":"Arthic AI builds AI for small and medium businesses: website and WhatsApp chatbots, AI booking agents, AI integration with your tools, WhatsApp integrations, landing pages, automation and custom apps, in English and Spanish.","areaServed":{"@type":"Country","name":"Australia"},"knowsLanguage":["en","es"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing pages and websites","description":"Fast bilingual landing pages and websites built to win customers."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website and WhatsApp chatbots","description":"AI chatbots that answer customers 24/7 on your website and WhatsApp."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI booking agents","description":"AI agents that book, confirm and reschedule appointments for you."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp integrations","description":"WhatsApp connected to your calendar, CRM and ordering system."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI integration with your tools","description":"AI inside the CRM, email, spreadsheets and systems you already use."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business automation","description":"Automations that connect email, forms, spreadsheets and the tools you already use."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dashboards and data","description":"Sales, bookings and stock dashboards that update automatically."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI video","description":"Short AI-made videos for social media and websites."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom apps","description":"Web and mobile apps built around how your business works."}}]},{"@type":"WebSite","@id":"https://arthic.site/#website","url":"https://arthic.site/","name":"Arthic AI","inLanguage":["en","es"],"publisher":{"@id":"https://arthic.site/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arthic.site/#org","name":"Arthic AI","url":"https://arthic.site/","logo":"https://arthic.site/img/arthic-512.png","image":"https://arthic.site/img/og-image.png","description":"Arthic AI builds AI for small and medium businesses: website and WhatsApp chatbots, AI booking agents, AI integration with your tools, WhatsApp integrations, landing pages, automation and custom apps, in English and Spanish.","email":"hello@arthic.site","address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressRegion":"QLD","addressCountry":"AU"},"areaServed":[{"@type":"City","name":"Brisbane"},{"@type":"Country","name":"Australia"}],"knowsLanguage":["en","es"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing pages and websites","description":"Fast bilingual landing pages and websites built to win customers."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website and WhatsApp chatbots","description":"AI chatbots that answer customers 24/7 on your website and WhatsApp."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI booking agents","description":"AI agents that book, confirm and reschedule appointments for you."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp integrations","description":"WhatsApp connected to your calendar, CRM and ordering system."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI integration with your tools","description":"AI inside the CRM, email, spreadsheets and systems you already use."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business automation","description":"Automations that connect email, forms, spreadsheets and the tools you already use."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dashboards and data","description":"Sales, bookings and stock dashboards that update automatically."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI video","description":"Short AI-made videos for social media and websites."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom apps","description":"Web and mobile apps built around how your business works."}}]},{"@type":"WebSite","@id":"https://arthic.site/#website","url":"https://arthic.site/","name":"Arthic AI","inLanguage":["en","es"],"publisher":{"@id":"https://arthic.site/#org"}}]}</script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -677,6 +677,18 @@ h1{font-weight:600;letter-spacing:-.04em}
 #svcs[hidden],#built[hidden]{display:none!important}
 #svcs>.wrap,#built>.wrap{flex:1 0 auto;display:flex;flex-direction:column}
 #svcs>.wrap>footer,#built>.wrap>footer{margin-top:auto}
+/* Arthic: ubicación (ciudad y estado) en el pie y en la tarjeta de cierre de Nosotros */
+.ab-loc{margin:-4px 0 10px;color:rgba(255,255,255,.55);font:400 12.5px/1.4 var(--f-mono)}
+@media (max-width:900px){.home-foot > span.loc{display:inline}}
+/* Arthic: línea legal del pie (ABN, Privacidad, Términos) y aviso del chat (29-11-2026) */
+footer .legal a{color:inherit;text-decoration:underline;text-decoration-color:rgba(11,11,12,.25);text-underline-offset:2px}
+footer .legal a:hover{color:var(--ink);text-decoration-color:currentColor}
+.legal .nw{white-space:nowrap}
+@media (max-width:900px){.home-foot{flex-direction:column;align-items:center;gap:2px;text-align:center}.home-foot > span.legal{display:inline}
+  footer .legal .sep{display:none}footer .legal .nw{display:block}}
+.cb-note{margin:0;padding:7px 12px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font:400 11px/1.4 var(--f-body);text-align:center}
+.cb-note a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.cb-note a:hover{color:var(--ink)}
+.cb-note + .cb-f{border-top:0;padding-top:7px;background:#fff}
 </style>
 
 </head>
@@ -723,7 +735,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     </div>
   </main>
   <footer class="home-foot">
-    <span>© 2026 Arthic AI</span>
+    <span class="legal"><span class="nw">© 2026 Arthic AI · ABN 55 704 819 374</span><span class="sep"> · </span><span class="nw"><a href="/privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a> · <a href="/terms/"><span lang="es">Términos</span><span lang="en">Terms</span></a></span></span><span class="loc">Brisbane, Queensland, Australia</span>
   </footer>
 
 </div>
@@ -768,7 +780,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     </section>
 
     <footer>
-      <span>© 2026 Arthic AI</span>
+      <span class="legal"><span class="nw">© 2026 Arthic AI · ABN 55 704 819 374</span><span class="sep"> · </span><span class="nw"><a href="/privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a> · <a href="/terms/"><span lang="es">Términos</span><span lang="en">Terms</span></a></span></span><span class="loc">Brisbane, Queensland, Australia</span>
     </footer>
   </div>
 </div>
@@ -833,13 +845,14 @@ h1{font-weight:600;letter-spacing:-.04em}
         <div class="ab-end">
           <p class="ab-q"><span lang="es">¿Qué tarea repite tu negocio todos los días?</span><span lang="en">What does your business repeat every day?</span></p>
           <p class="ab-s"><span lang="es">Cuéntanos y te decimos qué se puede automatizar, cuánto cuesta y en cuánto tiempo.</span><span lang="en">Tell us and we will say what can be automated, what it costs and how long it takes.</span></p>
+          <p class="ab-loc"><span lang="es">Estamos en Brisbane, Queensland, Australia.</span><span lang="en">Based in Brisbane, Queensland, Australia.</span></p>
           <div class="cta"><button class="btn primary" type="button" data-talk>Let’s talk</button><a class="btn" href="#services"><span lang="es">Ver servicios</span><span lang="en">See services</span></a></div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Arthic AI</span>
+      <span class="legal"><span class="nw">© 2026 Arthic AI · ABN 55 704 819 374</span><span class="sep"> · </span><span class="nw"><a href="/privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a> · <a href="/terms/"><span lang="es">Términos</span><span lang="en">Terms</span></a></span></span><span class="loc">Brisbane, Queensland, Australia</span>
     </footer>
   </div>
 </div>
@@ -862,6 +875,7 @@ h1{font-weight:600;letter-spacing:-.04em}
     <button class="x" type="button" id="cbx" aria-label="Cerrar chat / Close chat">✕</button>
   </div>
   <div class="cb-b" id="cbb" aria-live="polite"></div>
+  <p class="cb-note"><span lang="es">Asistente automático · Tu mensaje nos llega por correo · Ver nuestra <a href="/privacy/">Política de privacidad</a></span><span lang="en">Automated assistant · Your message is sent to us by email · See our <a href="/privacy/">Privacy Policy</a></span></p>
   <form class="cb-f" id="cbf" autocomplete="off">
     <input class="hp" type="checkbox" name="botcheck" id="cbhp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input id="cbi" name="q" maxlength="200" data-ph-es="Escribe tu mensaje…" data-ph-en="Type a message…" placeholder="Escribe tu mensaje…" aria-label="Mensaje / Message">
