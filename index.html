@@ -689,6 +689,34 @@ footer .legal a:hover{color:var(--ink);text-decoration-color:currentColor}
 .cb-note{margin:0;padding:7px 12px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font:400 11px/1.4 var(--f-body);text-align:center}
 .cb-note a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.cb-note a:hover{color:var(--ink)}
 .cb-note + .cb-f{border-top:0;padding-top:7px;background:#fff}
+/* Arthic: "You stay in charge" + "Your data", the "No time?" strip and "See your number" (29-11-2026) */
+.tr-row{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding-block:8px 18px}
+.tr-row > *{min-width:0}
+.tr-card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);border-radius:24px;padding:24px 26px}
+.tr-card h3,.tr-strip h3{font:600 clamp(24px,2.6vw,32px)/1.1 var(--f-display);letter-spacing:-.035em;margin:0 0 12px}
+.tr-list{list-style:none;margin:0;padding:0}
+.tr-list li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted)}
+.tr-list li:last-child{border-bottom:0}
+.tr-list li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.tr-list b{color:var(--ink);font-weight:600}
+.tr-data .tr-list li{font-size:14px}
+.tr-link{display:inline-block;margin-top:10px;font-size:14.5px;color:var(--ink);text-underline-offset:3px}
+.tr-strip{display:grid;grid-template-columns:.9fr 1.6fr;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:24px;padding:26px;margin-block:6px 26px}
+.tr-strip > *{min-width:0}
+.tr-strip h3{color:#fff}
+.tr-strip-h p{margin:0 0 16px;color:rgba(255,255,255,.72);line-height:1.5}
+.tr-strip .btn.primary{background:#fff;color:var(--ink);box-shadow:none}
+.tr-strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tr-strip li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.tr-strip .num{font:400 12px var(--f-mono);color:rgba(255,255,255,.6)}
+.tr-strip li b{display:block;font:600 16.5px/1.25 var(--f-display);margin:8px 0 4px}
+.tr-strip li p{margin:0;color:rgba(255,255,255,.7);font-size:14px;line-height:1.45}
+.sp-guar{font-size:14px;line-height:1.5;max-width:62ch!important;margin-top:18px!important}
+.sp-guar b{color:var(--ink);font-weight:600}
+.sp-guar a{color:var(--ink);text-underline-offset:2px;white-space:nowrap}
+@media (max-width:1000px){.tr-row{grid-template-columns:1fr}.tr-strip{grid-template-columns:1fr}}
+@media (max-width:560px){.tr-card{padding:18px 16px}.tr-strip{padding:20px 16px}.tr-strip ol{grid-template-columns:1fr}
+  .tr-strip li{padding:12px 14px}.tr-list li{font-size:14.5px}}
 </style>
 
 </head>
@@ -765,16 +793,32 @@ footer .legal a:hover{color:var(--ink);text-decoration-color:currentColor}
 
     <div class="sp-list" id="splist"></div>
 
-    <section class="sp-steps" aria-label="Cómo trabajamos / How we work">
-      <div class="eyebrow"><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></div>
-      <h3><span lang="es">De la idea a algo que funciona</span><span lang="en">From idea to something that works</span></h3>
-      <ol><li><span class="num">01</span><b><span lang="es">Conversamos</span><span lang="en">We talk</span></b><p><span lang="es">Nos cuentas qué te quita tiempo o qué quieres lograr.</span><span lang="en">You tell us what takes up your time or what you want to achieve.</span></p></li><li><span class="num">02</span><b><span lang="es">Propuesta</span><span lang="en">Proposal</span></b><p><span lang="es">Te proponemos una solución, con plazo y precio.</span><span lang="en">We propose a solution, with a timeline and a price.</span></p></li><li><span class="num">03</span><b><span lang="es">Construcción</span><span lang="en">Build</span></b><p><span lang="es">La construimos y la pruebas con casos reales antes de lanzar.</span><span lang="en">We build it and you test it with real cases before launch.</span></p></li><li><span class="num">04</span><b><span lang="es">Lanzamiento</span><span lang="en">Launch</span></b><p><span lang="es">La ponemos en marcha y la ajustamos según cómo se usa.</span><span lang="en">We go live and fine-tune it based on how it is used.</span></p></li></ol>
+    <section class="tr-row" aria-label="Tú sigues al mando / You stay in charge">
+      <div class="tr-card">
+        <h3><span lang="es">Tú sigues al mando</span><span lang="en">You stay in charge</span></h3>
+        <ul class="tr-list"><li><b><span lang="es">Un asistente, no un reemplazo.</span><span lang="en">An assistant, not a replacement.</span></b> <span lang="es">Se encarga de las consultas y reservas de rutina para que tú te enfoques en el trabajo.</span><span lang="en">It handles the routine questions and bookings, so you can get on with the work.</span></li><li><b><span lang="es">Las decisiones importantes son tuyas.</span><span lang="en">The big calls come to you.</span></b> <span lang="es">Los precios especiales, las urgencias y las quejas te llegan directo a ti.</span><span lang="en">Special prices, urgent jobs and complaints are passed straight to you.</span></li><li><b><span lang="es">Solo con tu información.</span><span lang="en">Only your information.</span></b> <span lang="es">Responde solo con los datos de tu negocio. Si no sabe, dice “te devolvemos la llamada” y te avisa.</span><span lang="en">It answers from your business details only. If it doesn’t know, it says “we’ll call you back” and lets you know.</span></li><li><b><span lang="es">Claro con tus clientes.</span><span lang="en">Upfront with your customers.</span></b> <span lang="es">Tus clientes saben que hablan con un asistente.</span><span lang="en">Your customers know they’re chatting with an assistant.</span></li><li><b><span lang="es">Todo en tu teléfono.</span><span lang="en">Everything on your phone.</span></b> <span lang="es">Ves cada conversación, intervienes cuando quieras y recibes un reporte semanal: consultas respondidas, horas agendadas y consultas fuera de horario.</span><span lang="en">See every conversation, step in whenever you like and get a weekly report: enquiries answered, hours booked and after-hours enquiries.</span></li></ul>
+      </div>
+      <div class="tr-card tr-data">
+        <h3><span lang="es">Tus datos</span><span lang="en">Your data</span></h3>
+        <ul class="tr-list"><li><b><span lang="es">No se usan para entrenar IA.</span><span lang="en">Not used to train AI.</span></b> <span lang="es">No usamos las conversaciones de tus clientes para entrenar modelos de IA. Nuestro proveedor de IA, Anthropic, las procesa con términos comerciales que no le permiten entrenar con el contenido de los clientes, y las borra de sus sistemas en 30 días (más tiempo solo si un mensaje se marca para una revisión de seguridad o si la ley lo exige).</span><span lang="en">We don’t use your customers’ conversations to train AI models. Our AI provider, Anthropic, processes them under commercial terms that don’t allow it to train on customer content, and deletes them from its systems within 30 days (longer only if a message is flagged for a safety review or the law requires it).</span></li><li><b><span lang="es">Dónde se guardan.</span><span lang="en">Where it’s stored.</span></b> <span lang="es">Las conversaciones y reservas se alojan en Railway, en California (EE. UU.), y las procesa Anthropic en EE. UU.</span><span lang="en">Conversations and bookings are hosted by Railway in California, USA, and processed by Anthropic in the USA.</span></li><li><b><span lang="es">Quién los ve.</span><span lang="en">Who sees it.</span></b> <span lang="es">Tú ves tus reservas y conversaciones. En Arthic, solo nuestro fundador tiene acceso. Nuestros proveedores procesan los datos solo para que el servicio funcione.</span><span lang="en">You see your bookings and conversations. At Arthic, only our founder has access. Our providers process the data only to run the service.</span></li><li><b><span lang="es">Cuando te vas.</span><span lang="en">When you leave.</span></b> <span lang="es">En los 30 días siguientes al fin del servicio te enviamos una exportación (CSV) y luego borramos tus datos de nuestros sistemas, salvo que la ley nos obligue a guardarlos.</span><span lang="en">Within 30 days of the service ending, we send you an export (CSV) and then delete your data from our systems, unless the law requires us to keep it.</span></li></ul>
+        <a class="tr-link" href="/privacy/"><span lang="es">Lee nuestra Política de privacidad →</span><span lang="en">Read our Privacy Policy →</span></a>
+      </div>
     </section>
 
-    <section class="sp-end">
-      <h3><span lang="es">¿Tienes un caso en mente?</span><span lang="en">Got a case in mind?</span></h3>
-      <p><span lang="es">Cuéntanos y te decimos cómo lo resolveríamos.</span><span lang="en">Tell us about it and we’ll tell you how we’d solve it.</span></p>
-      <div class="cta"><button class="btn talk" type="button" data-talk>Let’s talk</button><a class="btn" href="#about"><span lang="es">Nosotros</span><span lang="en">About us</span></a></div>
+    <section class="tr-strip" aria-label="Sin tiempo / No time">
+      <div class="tr-strip-h">
+        <h3><span lang="es">¿Sin tiempo? Lo hacemos todo nosotros.</span><span lang="en">No time? We do it all.</span></h3>
+        <p><span lang="es">No vuelvas a perder una consulta de las 9 de la noche. No tienes que configurar nada.</span><span lang="en">Never miss a 9pm enquiry again. You don’t have to set anything up.</span></p>
+        <button class="btn primary" type="button" data-talk><span lang="es">Quiero mi demo</span><span lang="en">Get my demo</span></button>
+      </div>
+      <ol><li><span class="num">01</span><b><span lang="es">Una demo con tu negocio</span><span lang="en">A demo built with your business</span></b><p><span lang="es">Con tus servicios, horarios y preguntas frecuentes: ves a tu propio asistente respondiendo antes de decidir.</span><span lang="en">Your services, hours and FAQs, so you see your own assistant answering before you decide.</span></p></li><li><span class="num">02</span><b><span lang="es">Una llamada de 15 minutos</span><span lang="en">A 15-minute call</span></b><p><span lang="es">Te lo mostramos y ajustamos lo que no suene a ti.</span><span lang="en">We walk you through it and change anything that doesn’t sound like you.</span></p></li><li><span class="num">03</span><b><span lang="es">Nosotros lo configuramos</span><span lang="en">We set it all up</span></b><p><span lang="es">Lo conectamos a tu web y tu agenda y lo dejamos funcionando. Tú solo ves lo que te pasa.</span><span lang="en">We connect it to your website and calendar and switch it on. You only handle what it passes to you.</span></p></li></ol>
+    </section>
+
+    <section class="sp-end" id="your-number">
+      <h3><span lang="es">Mira tu número</span><span lang="en">See your number</span></h3>
+      <p><span lang="es">Nuestro chequeo de 2 minutos estima cuántas consultas podría estar perdiendo tu negocio y cuánto podrían valer.</span><span lang="en">Our 2-minute check-up estimates how many enquiries your business could be missing, and what they could be worth.</span></p>
+      <div class="cta"><a class="btn primary" href="/check-up/"><span lang="es">Hacer el chequeo de 2 minutos</span><span lang="en">Take the 2-minute check-up</span></a><button class="btn" type="button" data-talk>Let’s talk</button></div>
+      <p class="sp-guar"><span lang="es"><b>Garantía de 14 días con meta:</b> antes de lanzar acordamos una meta medible. Si no la cumplimos, no pagas el primer mes. Tus derechos bajo la Australian Consumer Law se mantienen.</span><span lang="en"><b>14-day goal guarantee:</b> we agree one measurable goal before go-live. If we don’t meet it, you don’t pay the first month. Your Australian Consumer Law rights still apply.</span> <a href="faq/#guarantee"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a></p>
     
       <nav class="sp-pages" aria-label="Servicios / Services"><a href="services/landing-pages/"><span lang="es">Landing pages y sitios web</span><span lang="en">Landing pages & websites</span></a><a href="services/website-chatbot/"><span lang="es">Chatbot para tu web</span><span lang="en">Website chatbot</span></a><a href="services/whatsapp-chatbot/"><span lang="es">WhatsApp: bot e integraciones</span><span lang="en">WhatsApp bot & integrations</span></a><a href="services/ai-booking-agent/"><span lang="es">Agente de citas y reservas</span><span lang="en">Booking & appointment agent</span></a><a href="services/ai-agents/"><span lang="es">Agentes de IA</span><span lang="en">AI agents</span></a><a href="services/ai-integration/"><span lang="es">Integración de IA con tus herramientas</span><span lang="en">AI integration with your tools</span></a><a href="services/business-automation/"><span lang="es">Automatización de procesos</span><span lang="en">Process automation</span></a><a href="services/data-dashboards/"><span lang="es">Análisis de datos</span><span lang="en">Data analytics</span></a><a href="services/ai-video/"><span lang="es">Videos con IA</span><span lang="en">AI video</span></a><a href="services/custom-apps/"><span lang="es">Apps y SaaS a medida</span><span lang="en">Custom apps & SaaS</span></a></nav>
     </section>
